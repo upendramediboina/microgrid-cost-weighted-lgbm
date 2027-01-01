@@ -1,0 +1,156 @@
+{
+  "n_features": 37,
+  "feature_columns": [
+    "load_lag_1h",
+    "load_lag_2h",
+    "load_lag_3h",
+    "load_lag_24h",
+    "load_lag_168h",
+    "load_roll_mean_3h",
+    "load_roll_std_3h",
+    "load_roll_mean_24h",
+    "load_roll_std_24h",
+    "load_roll_mean_168h",
+    "load_roll_std_168h",
+    "solar_lag_1h",
+    "solar_lag_2h",
+    "solar_lag_3h",
+    "solar_lag_24h",
+    "solar_lag_168h",
+    "solar_roll_mean_3h",
+    "solar_roll_std_3h",
+    "solar_roll_mean_24h",
+    "solar_roll_std_24h",
+    "solar_roll_mean_168h",
+    "solar_roll_std_168h",
+    "hour",
+    "weekday",
+    "month",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "month_sin",
+    "month_cos",
+    "is_national_holiday",
+    "is_sunday",
+    "is_low_price_day",
+    "tariff_tier_id",
+    "tariff_yen_kwh",
+    "soc_start_pct"
+  ],
+  "feature_groups": {
+    "past_load_lags": [
+      "load_lag_1h",
+      "load_lag_2h",
+      "load_lag_3h",
+      "load_lag_24h",
+      "load_lag_168h"
+    ],
+    "past_solar_lags": [
+      "solar_lag_1h",
+      "solar_lag_2h",
+      "solar_lag_3h",
+      "solar_lag_24h",
+      "solar_lag_168h"
+    ],
+    "past_load_rolling": [
+      "load_roll_mean_3h",
+      "load_roll_std_3h",
+      "load_roll_mean_24h",
+      "load_roll_std_24h",
+      "load_roll_mean_168h",
+      "load_roll_std_168h"
+    ],
+    "past_solar_rolling": [
+      "solar_roll_mean_3h",
+      "solar_roll_std_3h",
+      "solar_roll_mean_24h",
+      "solar_roll_std_24h",
+      "solar_roll_mean_168h",
+      "solar_roll_std_168h"
+    ],
+    "calendar_and_tariff_known_ahead": [
+      "hour",
+      "weekday",
+      "month",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "month_sin",
+      "month_cos",
+      "is_national_holiday",
+      "is_sunday",
+      "is_low_price_day",
+      "tariff_tier_id",
+      "tariff_yen_kwh"
+    ],
+    "state_at_start_of_hour": [
+      "soc_start_pct"
+    ]
+  },
+  "total_rows": 29040,
+  "valid_label_rows": 29004,
+  "complete_feature_rows": 28758,
+  "model_ready_rows": 28755,
+  "missing_counts_by_feature": {
+    "load_lag_1h": 37,
+    "load_lag_2h": 38,
+    "load_lag_3h": 39,
+    "load_lag_24h": 60,
+    "load_lag_168h": 204,
+    "load_roll_mean_3h": 31,
+    "load_roll_std_3h": 38,
+    "load_roll_mean_24h": 1,
+    "load_roll_std_24h": 2,
+    "load_roll_mean_168h": 1,
+    "load_roll_std_168h": 2,
+    "solar_lag_1h": 37,
+    "solar_lag_2h": 38,
+    "solar_lag_3h": 39,
+    "solar_lag_24h": 60,
+    "solar_lag_168h": 204,
+    "solar_roll_mean_3h": 31,
+    "solar_roll_std_3h": 38,
+    "solar_roll_mean_24h": 1,
+    "solar_roll_std_24h": 2,
+    "solar_roll_mean_168h": 1,
+    "solar_roll_std_168h": 2
+  },
+  "split_summary": {
+    "train": {
+      "total_rows": 11664,
+      "valid_label_rows": 11651,
+      "model_ready_rows": 11454,
+      "dropped_warmup_or_gap_lag_rows": 197,
+      "class_counts_ready": {
+        "CHARGE": 1151,
+        "HOLD": 9157,
+        "DISCHARGE": 1146
+      }
+    },
+    "val": {
+      "total_rows": 8760,
+      "valid_label_rows": 8748,
+      "model_ready_rows": 8721,
+      "dropped_warmup_or_gap_lag_rows": 27,
+      "class_counts_ready": {
+        "CHARGE": 875,
+        "HOLD": 6976,
+        "DISCHARGE": 870
+      }
+    },
+    "test": {
+      "total_rows": 8616,
+      "valid_label_rows": 8605,
+      "model_ready_rows": 8580,
+      "dropped_warmup_or_gap_lag_rows": 25,
+      "class_counts_ready": {
+        "CHARGE": 863,
+        "HOLD": 6859,
+        "DISCHARGE": 858
+      }
+    }
+  }
+}

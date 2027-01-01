@@ -1,0 +1,125 @@
+{
+  "date_start": "2015-01-01 00:00",
+  "date_end": "2018-04-24 23:00",
+  "total_hours": 29040,
+  "expected_hours": 29040,
+  "duplicate_timestamps": 0,
+  "sentinel_minus999999_replaced": {
+    "battery_kw": 0,
+    "battery_voltage_v": 0,
+    "battery_current_a": 0,
+    "grid_voltage_v": 0,
+    "grid_purchase_kw": 0,
+    "solar_kw": 0,
+    "battery_cmd_kw": 0,
+    "battery_soc_pct_raw": 0,
+    "solar_array1_kw": 0,
+    "solar_array2_kw": 0,
+    "solar_array3_kw": 0,
+    "solar_array4_kw": 0,
+    "irradiance_wm2": 0
+  },
+  "solar_negative_values_clipped_to_zero": 269,
+  "soc_gt100_calibration_outliers": {
+    "count": 655,
+    "max_raw_pct": 318.59
+  },
+  "raw_missing_hours": {
+    "battery_kw": 36,
+    "grid_purchase_kw": 38,
+    "solar_kw": 36,
+    "battery_soc_pct_raw": 541,
+    "irradiance_wm2": 7696
+  },
+  "clean_missing_hours": {
+    "battery_kw": 36,
+    "grid_purchase_kw": 36,
+    "solar_kw": 36,
+    "battery_soc_pct_raw": 541,
+    "irradiance_wm2": 7695,
+    "building_load_kw": 36
+  },
+  "gap_counts": {
+    "total_runs": 21,
+    "interpolated_runs_le_2h": 3,
+    "interpolated_hours": 3,
+    "unfilled_long_runs_gt_2h": 18,
+    "unfilled_edge_runs": 0
+  },
+  "battery_sign_verification": {
+    "soc_t_minus_prev": {
+      "n_hours": 5548,
+      "corr_batt_dsoc": -0.92383,
+      "pos_batt_n": 2991,
+      "pos_batt_mean_dsoc_pct": -3.7032,
+      "pos_batt_frac_dsoc_neg": 0.9097,
+      "neg_batt_n": 2557,
+      "neg_batt_mean_dsoc_pct": 4.973,
+      "neg_batt_frac_dsoc_pos": 0.8842,
+      "median_implied_capacity_kwh": 406.3
+    },
+    "soc_next_minus_t": {
+      "n_hours": 5404,
+      "corr_batt_dsoc": -0.9266,
+      "pos_batt_n": 2981,
+      "pos_batt_mean_dsoc_pct": -3.837,
+      "pos_batt_frac_dsoc_neg": 0.9212,
+      "neg_batt_n": 2423,
+      "neg_batt_mean_dsoc_pct": 4.3921,
+      "neg_batt_frac_dsoc_pos": 0.9133,
+      "median_implied_capacity_kwh": 463.3
+    },
+    "power_balance_jump_test": {
+      "n_jump_hours": 2902,
+      "corr_dbatt_d_grid_plus_solar": -0.64194,
+      "med_abs_dload_plus_sign_kw": 12.8,
+      "med_abs_dload_minus_sign_kw": 39.97
+    },
+    "verified_convention": "positive=discharge (into load), negative=charge (from bus)",
+    "verified_load_formula": "building_load_kw = grid_purchase_kw + solar_kw + battery_kw"
+  },
+  "building_load_stats": {
+    "valid_hours": 29004,
+    "missing_hours": 36,
+    "negative_hours": 0,
+    "min_kw": 211.966,
+    "p01_kw": 455.129,
+    "median_kw": 634.34,
+    "mean_kw": 659.239,
+    "p99_kw": 1025.879,
+    "max_kw": 1159.062
+  },
+  "solar_4array_consistency": {
+    "mean_diff_kw": -0.6413,
+    "p99_abs_diff_kw": 1.9652,
+    "max_abs_diff_kw": 3.9342
+  },
+  "irradiance_solar_corr_hour_minus_1": 0.93997,
+  "tariff_tier_summary": {
+    "daytime": {
+      "count": 10388,
+      "min": 18.71,
+      "max": 20.69,
+      "mean": 19.989
+    },
+    "nighttime": {
+      "count": 15502,
+      "min": 13.2,
+      "max": 15.18,
+      "mean": 14.518
+    },
+    "summer_daytime": {
+      "count": 2475,
+      "min": 20.94,
+      "max": 22.09,
+      "mean": 21.577
+    },
+    "summer_peaktime": {
+      "count": 675,
+      "min": 21.64,
+      "max": 22.79,
+      "mean": 22.277
+    }
+  },
+  "n_holidays_in_csv": 53
+}

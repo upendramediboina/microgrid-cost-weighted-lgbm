@@ -1,0 +1,53 @@
+{
+  "runtime_seconds": 84.04,
+  "n_train_rows": 11454,
+  "strictly_train_only": true,
+  "window_capped_at_train_end": "2016-04-30 23:00:00",
+  "date_start": "2015-01-08 00:00",
+  "date_end": "2016-04-30 23:00",
+  "raw_regret_stats_yen": {
+    "min": 0.0,
+    "p05": 0.0,
+    "median": 63.0,
+    "mean": 127.3274,
+    "p95": 269.361,
+    "max": 1315.8
+  },
+  "clip_low_yen": 0.1,
+  "clip_high_yen": 269.361,
+  "normalized_weight_stats": {
+    "mean": 1.0,
+    "std": 1.0444,
+    "min": 0.0009,
+    "max": 2.3052
+  },
+  "by_class": {
+    "CHARGE": {
+      "count": 1151,
+      "raw_mean_yen": 225.76,
+      "raw_median_yen": 238.82,
+      "raw_p95_yen": 409.4,
+      "norm_mean": 1.7758,
+      "norm_min": 0.0693,
+      "norm_max": 2.3052
+    },
+    "HOLD": {
+      "count": 9157,
+      "raw_mean_yen": 130.52,
+      "raw_median_yen": 63.0,
+      "raw_p95_yen": 269.36,
+      "norm_mean": 1.0244,
+      "norm_min": 0.0009,
+      "norm_max": 2.3052
+    },
+    "DISCHARGE": {
+      "count": 1146,
+      "raw_mean_yen": 2.93,
+      "raw_median_yen": 0.0,
+      "raw_p95_yen": 14.91,
+      "norm_mean": 0.0257,
+      "norm_min": 0.0009,
+      "norm_max": 0.1276
+    }
+  }
+}

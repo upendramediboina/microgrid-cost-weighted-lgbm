@@ -1,0 +1,22 @@
+column,start,end,length_hours,action
+battery_kw,2015-11-14 07:00,2015-11-14 19:00,13,unfilled_long_gap
+battery_kw,2016-11-19 07:00,2016-11-19 18:00,12,unfilled_long_gap
+battery_kw,2017-11-18 07:00,2017-11-18 17:00,11,unfilled_long_gap
+grid_purchase_kw,2015-11-13 11:00,2015-11-13 11:00,1,interpolated_linear
+grid_purchase_kw,2015-11-14 07:00,2015-11-14 19:00,13,unfilled_long_gap
+grid_purchase_kw,2016-11-19 07:00,2016-11-19 18:00,12,unfilled_long_gap
+grid_purchase_kw,2017-09-25 20:00,2017-09-25 20:00,1,interpolated_linear
+grid_purchase_kw,2017-11-18 07:00,2017-11-18 17:00,11,unfilled_long_gap
+solar_kw,2015-11-14 07:00,2015-11-14 19:00,13,unfilled_long_gap
+solar_kw,2016-11-19 07:00,2016-11-19 18:00,12,unfilled_long_gap
+solar_kw,2017-11-18 07:00,2017-11-18 17:00,11,unfilled_long_gap
+battery_soc_pct_raw,2015-11-14 07:00,2015-11-14 19:00,13,unfilled_long_gap
+battery_soc_pct_raw,2016-11-19 07:00,2016-11-19 18:00,12,unfilled_long_gap
+battery_soc_pct_raw,2017-02-24 15:00,2017-03-17 15:00,505,unfilled_long_gap
+battery_soc_pct_raw,2017-11-18 07:00,2017-11-18 17:00,11,unfilled_long_gap
+irradiance_wm2,2015-01-01 00:00,2015-10-31 23:00,7296,unfilled_long_gap
+irradiance_wm2,2015-11-14 06:00,2015-11-14 19:00,14,unfilled_long_gap
+irradiance_wm2,2016-11-19 06:00,2016-11-19 18:00,13,unfilled_long_gap
+irradiance_wm2,2017-01-13 15:00,2017-01-13 15:00,1,interpolated_linear
+irradiance_wm2,2017-03-17 00:00,2017-03-31 23:00,360,unfilled_long_gap
+irradiance_wm2,2017-11-18 06:00,2017-11-18 17:00,12,unfilled_long_gap

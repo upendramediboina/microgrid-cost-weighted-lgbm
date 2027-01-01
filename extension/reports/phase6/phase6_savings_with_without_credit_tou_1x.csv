@@ -1,0 +1,20 @@
+scenario,key,model,soc_mode,selected_variant,cl_macro_f1,cl_purchase_cost_yen,cl_wear_cost_yen,raw_net_savings_yen_no_credit,raw_oracle_capture_pct_no_credit,terminal_soc_pct,terminal_soc_credit_yen,init_soc_debit_yen,adj_net_savings_yen_with_credit,adj_oracle_capture_pct_with_credit,p5_cap_ci95_lo_old,p5_cap_ci95_hi_old
+tou_1x,cat__with_soc,CatBoost,with_soc,default,0.99891,109347036.79,61025.59,194349.72,99.68,30.0,0.0,0.0,194349.72,99.68,99.07,100.0
+tou_1x,lstm__with_soc,"LSTM (24h seq, scaled)",with_soc,tuned,0.99956,109347266.28,60854.37,194291.45,99.65,30.0,0.0,0.0,194291.45,99.65,93.76,105.06
+tou_1x,lookup__no_soc,"Lookup (month, hour, hol)",no_soc,fixed_baseline,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,lstm__no_soc,"LSTM (24h seq, scaled)",no_soc,tuned,1.0,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,93.68,104.22
+tou_1x,soft_vote__with_soc,Soft-Vote Ensemble (4 trees),with_soc,ensemble_of_selected,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,rf__no_soc,Random Forest,no_soc,default,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,dt__no_soc,Decision Tree,no_soc,tuned,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,xgb__with_soc,XGBoost,with_soc,default,1.0,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,93.68,104.22
+tou_1x,xgb__no_soc,XGBoost,no_soc,default,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,cat__no_soc,CatBoost,no_soc,default,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,rf__with_soc,Random Forest,with_soc,default,0.99978,109347894.97,60683.14,193833.99,99.42,30.0,0.0,0.0,193833.99,99.42,94.45,103.88
+tou_1x,lgbm_plain__with_soc,LightGBM (plain),with_soc,tuned,0.99913,109348126.94,60642.19,193642.97,99.32,30.0,0.0,0.0,193642.97,99.32,93.64,104.1
+tou_1x,rule__with_soc,Fair Domain Rule,with_soc,fixed_baseline,0.62379,109349500.01,61080.18,191831.91,98.39,82.454,2915.09,0.0,194747.0,99.89,94.65,100.68
+tou_1x,knn__no_soc,k-NN (scaled),no_soc,tuned,0.99169,109350743.55,59996.22,191672.33,98.31,30.0,0.0,0.0,191672.34,98.31,92.48,103.04
+tou_1x,knn__with_soc,k-NN (scaled),with_soc,tuned,0.99143,109352477.51,59590.64,190343.95,97.63,30.0,0.0,0.0,190343.95,97.63,92.0,102.21
+tou_1x,dt__with_soc,Decision Tree,with_soc,tuned,0.85223,109396295.76,49398.41,156717.93,80.38,30.0,0.0,0.0,156717.92,80.38,79.7,80.7
+tou_1x,lgbm_cw__with_soc,LightGBM (cost-weighted),with_soc,default,0.92017,109427093.39,39113.31,136205.4,69.86,30.0,0.0,0.0,136205.4,69.86,51.2,87.11
+tou_1x,lgbm_cw__no_soc,LightGBM (cost-weighted),no_soc,default,0.80027,109508962.64,17849.76,75599.7,38.78,95.0,3612.32,0.0,79212.02,40.63,22.57,54.14
+tou_1x,lgbm_plain__no_soc,LightGBM (plain),no_soc,tuned,0.7896,109516864.69,15812.76,69734.65,35.77,95.0,3612.32,0.0,73346.97,37.62,19.23,51.52

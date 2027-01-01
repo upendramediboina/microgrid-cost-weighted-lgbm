@@ -1,0 +1,57 @@
+{
+  "status": "POST-HOC",
+  "n_lookup_cells": 576,
+  "unseen_test_rows": 0,
+  "result": {
+    "model": "Lookup Table (month, hour, holiday)",
+    "status": "POST-HOC",
+    "closed_loop_accuracy": 0.99988,
+    "closed_loop_macro_f1": 0.99978,
+    "f1_charge": 0.99942,
+    "f1_hold": 0.99993,
+    "f1_discharge": 1.0,
+    "purchase_cost_yen": 109347894.97,
+    "wear_cost_yen": 60683.14,
+    "net_savings_after_wear_yen": 193833.99,
+    "oracle_capture_pct": 99.42,
+    "notes": "Most common train+val action per (month, hour, is_low_price_day); 576 cells, 0 unseen test rows"
+  },
+  "confusion_matrix": [
+    [
+      862,
+      1,
+      0
+    ],
+    [
+      0,
+      6859,
+      0
+    ],
+    [
+      0,
+      0,
+      858
+    ]
+  ],
+  "per_class": {
+    "CHARGE": {
+      "precision": 1.0,
+      "recall": 0.99884,
+      "f1": 0.99942,
+      "support": 863
+    },
+    "HOLD": {
+      "precision": 0.99985,
+      "recall": 1.0,
+      "f1": 0.99993,
+      "support": 6859
+    },
+    "DISCHARGE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 858
+    }
+  },
+  "stage7_files_unchanged_verified": true
+}

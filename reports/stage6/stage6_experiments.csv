@@ -1,0 +1,4 @@
+round,round_label,experiment,wf_cv_macro_f1,val_macro_f1,val_gain_vs_best,wf_gain_vs_best,val_closed_loop_net_sav_yen,kept,notes
+0,R0: Baseline CW-LGBM,stage5_default_cost_weighted_lgbm,0.96921,1.0,0.0,0.0,198561.17,True,"Baseline from Stage 5; fold F1s=[0.9076, 0.98654, 0.99051, 0.9922]"
+1,R1: Optuna WF-CV,optuna_walk_forward_cv_lgbm_cw,0.97987,0.99477,-0.00523,0.01065,197160.63,False,"25 trials in 55.6s; best_params={'n_estimators': 500, 'learning_rate': 0.1167913791867942, 'num_leaves': 22, 'max_depth': 4, 'min_child_samples': 24, 'subsample': 0.7915112826975169, 'colsample_bytree': 0.6352463207836107, 'reg_alpha': 0.0004956445941610447, 'reg_lambda': 0.11199236527737459}"
+2,R2: Class Weights,cost_weight_times_balanced_class_weight,0.97145,0.99979,-0.00021,0.00224,198561.17,False,Multiplied normalized counterfactual cost_weight by balanced inverse-frequency class weight

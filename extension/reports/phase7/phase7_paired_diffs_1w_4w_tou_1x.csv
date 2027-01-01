@@ -1,0 +1,10 @@
+analysis_tag,scenario,model_a,model_b,full_year_raw_diff_yen,full_year_adj_diff_yen,full_year_raw_diff_pp,ci95_1w_lo_yen,ci95_1w_hi_yen,ci95_1w_excl_zero,ci95_4w_lo_yen,ci95_4w_hi_yen,ci95_4w_excl_zero,ci95_1w_pp_lo,ci95_1w_pp_hi,ci95_4w_pp_lo,ci95_4w_pp_hi
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_cw__with_soc,xgb__with_soc,-57628.59,-57628.59,-29.56,-90309.85,-23438.05,True,-91777.94,-25085.45,True,-47.57,-11.84,-52.1,-12.08
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_cw__with_soc,lgbm_plain__with_soc,-57437.57,-57437.57,-29.46,-90119.63,-23438.05,True,-91773.17,-24892.4,True,-47.57,-11.77,-52.1,-11.93
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_cw__with_soc,cat__with_soc,-58144.32,-58144.32,-29.82,-91017.32,-24438.91,True,-92132.77,-27330.63,True,-48.41,-12.53,-51.48,-12.83
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_cw__with_soc,rule__with_soc,-55626.51,-58541.6,-28.53,-88383.27,-22630.29,True,-90039.57,-24841.32,True,-46.61,-11.66,-49.87,-11.73
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_cw__with_soc,lookup__no_soc,-57628.59,-57628.59,-29.56,-90103.33,-23933.8,True,-92049.51,-25178.1,True,-47.54,-12.06,-52.09,-12.32
+EXTRA_POST_TEST_ANALYSIS,tou_1x,xgb__with_soc,rule__with_soc,2002.07,-913.01,1.03,-7285.45,11289.6,False,-6412.97,10722.72,False,-3.95,6.33,-3.15,5.64
+EXTRA_POST_TEST_ANALYSIS,tou_1x,xgb__with_soc,lookup__no_soc,0.0,0.0,0.0,-2025.2,2025.2,False,-675.07,675.07,False,-1.04,1.03,-0.4,0.41
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_plain__with_soc,rule__with_soc,1811.06,-1104.03,0.93,-7538.9,11289.6,False,-6599.2,10470.83,False,-4.04,6.3,-3.28,5.63
+EXTRA_POST_TEST_ANALYSIS,tou_1x,lgbm_plain__with_soc,lookup__no_soc,-191.01,-191.02,-0.1,-2116.73,1643.17,False,-1248.1,675.07,False,-1.09,0.89,-0.64,0.4

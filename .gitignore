@@ -1,0 +1,35 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw/processed datasets & JEPX downloads (download separately)
+data/
+extension/data/
+
+# Model binaries
+models/
+extension/models/
+*.joblib
+*.pt
+*.pth
+*.pkl
+
+# Paper drafts & temporary outputs
+extension/paper/
+*.log
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# OS / IDE / Streamlit local state
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.streamlit/secrets.toml

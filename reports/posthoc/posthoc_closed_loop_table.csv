@@ -1,0 +1,15 @@
+model,status,closed_loop_accuracy,closed_loop_macro_f1,f1_charge,f1_hold,f1_discharge,purchase_cost_yen,wear_cost_yen,net_savings_after_wear_yen,oracle_capture_pct,notes
+LightGBM (plain) [Stage 7],STAGE 7 (read-only),0.99942,0.99891,0.99884,0.99964,0.99825,109348225.1,60895.32,193291.68,99.14,Unchanged Stage 7 one-shot result
+LightGBM (cost-weighted) [Stage 7],STAGE 7 (read-only),0.99953,0.99913,0.99942,0.99971,0.99825,109347813.08,60949.23,193649.8,99.32,Unchanged Stage 7 one-shot result
+"Decision Tree (depth=4, 3 feats)",POST-HOC,0.94674,0.90028,0.99768,0.96668,0.73647,109358793.61,60895.32,182723.17,93.72,"Only ['hour', 'is_low_price_day', 'soc_start_pct']"
+"Lookup Table (hour, holiday)",POST-HOC,0.94744,0.90144,0.99942,0.96713,0.73776,109358463.48,60683.14,183265.47,94.0,"Most common train+val action per (hour, is_low_price_day)"
+LightGBM plain (no SOC),POST-HOC,0.99988,0.99978,0.99942,0.99993,1.0,109347894.97,60683.14,193833.99,99.42,36 features (soc_start_pct removed)
+LightGBM CW (no SOC),POST-HOC,0.96527,0.92295,0.99942,0.97874,0.7907,109420236.7,40980.74,141194.66,72.42,"36 features (soc_start_pct removed), cost-weighted"
+Majority Class,POST-HOC (Stage 5 spec),0.79942,0.29618,0.0,0.88853,0.0,109602412.1,0.0,0.0,0.0,Built in Stage 5; always HOLD
+Simple Rule (Naive TOU),POST-HOC (Stage 5 spec),0.79814,0.62379,0.0,0.87369,0.99767,109349500.01,61080.18,191831.91,98.39,Built in Stage 5; charges early night
+"k-NN (k=11, scaled)",POST-HOC (Stage 5 spec),0.96107,0.92014,0.84488,0.97626,0.93927,109394697.67,50305.04,157409.39,80.74,Built in Stage 5; train+val scaler
+Random Forest (300 trees),POST-HOC (Stage 5 spec),0.99988,0.99978,0.99942,0.99993,1.0,109347894.97,60683.14,193833.99,99.42,Built in Stage 5
+XGBoost,POST-HOC (Stage 5 spec),0.99965,0.99935,0.99942,0.99978,0.99884,109348161.38,60854.37,193396.35,99.19,Built in Stage 5
+CatBoost,POST-HOC (Stage 5 spec),0.99942,0.99891,0.99942,0.99964,0.99767,109347036.79,61025.59,194349.72,99.68,Built in Stage 5
+"LSTM (24h seq, scaled)",POST-HOC (Stage 5 spec),0.99895,0.99787,0.9971,0.99942,0.99709,109347757.26,60872.86,193781.97,99.39,Built in Stage 5; train+val scaler
+"Lookup Table (month, hour, holiday)",POST-HOC,0.99988,0.99978,0.99942,0.99993,1.0,109347894.97,60683.14,193833.99,99.42,"Most common train+val action per (month, hour, is_low_price_day); 576 cells, 0 unseen test rows"

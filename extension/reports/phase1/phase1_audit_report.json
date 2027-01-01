@@ -1,0 +1,478 @@
+{
+  "stage1_7_files_monitored": 49,
+  "stage1_7_unchanged_verified": true,
+  "leakage_audit": {
+    "stage3_causal_perturbation_15_cutoffs_max_diff": 0.0,
+    "stage3_causal_perturbation_passed": true,
+    "stage1_bidirectional_short_gap_interpolations": [
+      {
+        "column": "grid_purchase_kw",
+        "start": "2015-11-13 11:00",
+        "end": "2015-11-13 11:00",
+        "length_hours": 1,
+        "action": "interpolated_linear"
+      },
+      {
+        "column": "grid_purchase_kw",
+        "start": "2017-09-25 20:00",
+        "end": "2017-09-25 20:00",
+        "length_hours": 1,
+        "action": "interpolated_linear"
+      },
+      {
+        "column": "irradiance_wm2",
+        "start": "2017-01-13 15:00",
+        "end": "2017-01-13 15:00",
+        "length_hours": 1,
+        "action": "interpolated_linear"
+      }
+    ],
+    "stage4_scaler_train_only_max_mean_err": 0.0,
+    "stage4_scaler_train_only_max_scale_err": 0.0,
+    "stage5_weights_max_ts": "2016-04-30 23:00:00",
+    "stage5_weights_strictly_in_train": true,
+    "stage7_weights_max_ts": "2017-04-30 23:00:00",
+    "stage7_weights_strictly_in_trainval": true,
+    "test_set_already_viewed_in_stage7": true,
+    "stage7_test_period": "2017-05-01 00:00:00 to 2018-04-24 23:00:00"
+  },
+  "label_and_economics_audit": {
+    "label_deadband_mismatches": 0,
+    "near_deadband_hours_0.01_to_2kW": 0,
+    "near_deadband_sample": [],
+    "tariff_mismatches_out_of_29040": 0,
+    "min_arbitrage_spread_month": {
+      "month": "2017-05",
+      "night": 15.18,
+      "max_tier": 20.69,
+      "net_profit_yen_per_kwh_charged": 2.541
+    },
+    "max_arbitrage_spread_month": {
+      "month": "2015-07",
+      "night": 14.03,
+      "max_tier": 21.64,
+      "net_profit_yen_per_kwh_charged": 4.549
+    },
+    "all_months_profitable_arbitrage": true,
+    "maintenance_day_early_charge_check": {
+      "2015-11-14": [
+        {
+          "timestamp": "2015-11-14 03:00:00",
+          "action": "HOLD",
+          "opt_battery_kw": 0.0,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2015-11-14 04:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -19.445983379501385,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2015-11-14 05:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 35.66677429770746,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2015-11-14 06:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 61.89376816273813,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2015-11-14 07:00:00",
+          "action": NaN,
+          "opt_battery_kw": NaN,
+          "opt_soc_start_pct": 88.1207620277688,
+          "is_valid_label": 0
+        }
+      ],
+      "2016-11-19": [
+        {
+          "timestamp": "2016-11-19 03:00:00",
+          "action": "HOLD",
+          "opt_battery_kw": 0.0,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2016-11-19 04:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -43.05263157894736,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2016-11-19 05:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 42.54601226993865,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2016-11-19 06:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 68.77300613496932,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2016-11-19 07:00:00",
+          "action": NaN,
+          "opt_battery_kw": NaN,
+          "opt_soc_start_pct": 95.0,
+          "is_valid_label": 0
+        }
+      ],
+      "2017-11-18": [
+        {
+          "timestamp": "2017-11-18 03:00:00",
+          "action": "HOLD",
+          "opt_battery_kw": 0.0,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2017-11-18 04:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -43.05263157894736,
+          "opt_soc_start_pct": 30.0,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2017-11-18 05:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 42.54601226993865,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2017-11-18 06:00:00",
+          "action": "CHARGE",
+          "opt_battery_kw": -90.0,
+          "opt_soc_start_pct": 68.77300613496932,
+          "is_valid_label": 1
+        },
+        {
+          "timestamp": "2017-11-18 07:00:00",
+          "action": NaN,
+          "opt_battery_kw": NaN,
+          "opt_soc_start_pct": 95.0,
+          "is_valid_label": 0
+        }
+      ]
+    },
+    "physics": {
+      "max_ac_balance_residual_kw": 2.274e-13,
+      "max_soc_dynamics_residual_kwh": 5.684e-14,
+      "max_soc_continuity_residual_pct": 0.0,
+      "max_simultaneous_cd_kw": 0.0,
+      "min_soc_pct": 30.0,
+      "max_soc_pct": 95.0,
+      "max_charge_kw": 90.0,
+      "max_discharge_kw": 90.0,
+      "total_curtailed_solar_kwh": 0.0
+    },
+    "full_dataset_start_end_soc_pct": {
+      "start": 95.0,
+      "end": 30.0
+    }
+  },
+  "tie_break_audit": {
+    "schemes": [
+      {
+        "scheme": "orig_late_chg_early_dis",
+        "charge_mode": "late",
+        "discharge_mode": "early",
+        "tie_eps": 0.0001,
+        "purchase_cost_yen": 330972532.27,
+        "wear_cost_yen": 205255.11,
+        "total_econ_cost_yen": 331177787.38,
+        "cost_diff_vs_orig_yen": 0.0,
+        "end_soc_pct": 30.0,
+        "hours_changed_vs_stage2": 0,
+        "pct_identical_vs_stage2": 100.0,
+        "charge_label_overlap_pct": 100.0,
+        "discharge_label_overlap_pct": 100.0,
+        "macro_f1_vs_stage2_labels": 1.0,
+        "class_counts": {
+          "CHARGE": 2901,
+          "HOLD": 23200,
+          "DISCHARGE": 2903
+        },
+        "runtime_s": 12.44
+      },
+      {
+        "scheme": "early_chg_early_dis",
+        "charge_mode": "early",
+        "discharge_mode": "early",
+        "tie_eps": 0.0001,
+        "purchase_cost_yen": 330972532.27,
+        "wear_cost_yen": 205255.11,
+        "total_econ_cost_yen": 331177787.38,
+        "cost_diff_vs_orig_yen": 0.0,
+        "end_soc_pct": 30.0,
+        "hours_changed_vs_stage2": 5798,
+        "pct_identical_vs_stage2": 80.01,
+        "charge_label_overlap_pct": 0.07,
+        "discharge_label_overlap_pct": 100.0,
+        "macro_f1_vs_stage2_labels": 0.62524,
+        "class_counts": {
+          "CHARGE": 2901,
+          "HOLD": 23200,
+          "DISCHARGE": 2903
+        },
+        "runtime_s": 11.66
+      },
+      {
+        "scheme": "late_chg_late_dis",
+        "charge_mode": "late",
+        "discharge_mode": "late",
+        "tie_eps": 0.0001,
+        "purchase_cost_yen": 330972245.2,
+        "wear_cost_yen": 205042.93,
+        "total_econ_cost_yen": 331177288.13,
+        "cost_diff_vs_orig_yen": -499.25,
+        "end_soc_pct": 30.0,
+        "hours_changed_vs_stage2": 4442,
+        "pct_identical_vs_stage2": 84.685,
+        "charge_label_overlap_pct": 99.9,
+        "discharge_label_overlap_pct": 23.49,
+        "macro_f1_vs_stage2_labels": 0.71294,
+        "class_counts": {
+          "CHARGE": 2898,
+          "HOLD": 23206,
+          "DISCHARGE": 2900
+        },
+        "runtime_s": 11.73
+      },
+      {
+        "scheme": "early_chg_late_dis",
+        "charge_mode": "early",
+        "discharge_mode": "late",
+        "tie_eps": 0.0001,
+        "purchase_cost_yen": 330972245.2,
+        "wear_cost_yen": 205042.93,
+        "total_econ_cost_yen": 331177288.13,
+        "cost_diff_vs_orig_yen": -499.25,
+        "end_soc_pct": 30.0,
+        "hours_changed_vs_stage2": 10234,
+        "pct_identical_vs_stage2": 64.715,
+        "charge_label_overlap_pct": 0.07,
+        "discharge_label_overlap_pct": 23.49,
+        "macro_f1_vs_stage2_labels": 0.3384,
+        "class_counts": {
+          "CHARGE": 2898,
+          "HOLD": 23206,
+          "DISCHARGE": 2900
+        },
+        "runtime_s": 10.26
+      },
+      {
+        "scheme": "no_tie_break_eps_0",
+        "charge_mode": "none",
+        "discharge_mode": "none",
+        "tie_eps": 0.0,
+        "purchase_cost_yen": 330972532.27,
+        "wear_cost_yen": 205255.11,
+        "total_econ_cost_yen": 331177787.38,
+        "cost_diff_vs_orig_yen": 0.0,
+        "end_soc_pct": 30.0,
+        "hours_changed_vs_stage2": 8138,
+        "pct_identical_vs_stage2": 71.942,
+        "charge_label_overlap_pct": 0.14,
+        "discharge_label_overlap_pct": 59.63,
+        "macro_f1_vs_stage2_labels": 0.47409,
+        "class_counts": {
+          "CHARGE": 2901,
+          "HOLD": 23200,
+          "DISCHARGE": 2903
+        },
+        "runtime_s": 10.06
+      }
+    ]
+  },
+  "split_and_soc_audit": {
+    "train": {
+      "start": "2015-01-08 00:00:00",
+      "end": "2016-04-30 23:00:00",
+      "rows": 11454
+    },
+    "val": {
+      "start": "2016-05-01 00:00:00",
+      "end": "2017-04-30 23:00:00",
+      "rows": 8721
+    },
+    "test": {
+      "start": "2017-05-01 00:00:00",
+      "end": "2018-04-24 23:00:00",
+      "rows": 8580
+    },
+    "strict_non_overlap": true,
+    "test_ends_early_2018_04_24": true,
+    "stage7_test_end_soc_pct": {
+      "lp_oracle_start": 30.0,
+      "lp_oracle_end": 30.0,
+      "cw_lgbm_cl_start": 30.0,
+      "cw_lgbm_cl_last_start": 30.0
+    },
+    "dataset_soc_gt100_count": 655,
+    "dataset_soc_missing_count": 541
+  },
+  "lookup_month_hour_holiday_audit": {
+    "train_to_val": {
+      "n_cells": 576,
+      "unseen_rows": 0,
+      "accuracy": 0.99989,
+      "macro_f1": 0.99979,
+      "per_class": {
+        "CHARGE": {
+          "precision": 1.0,
+          "recall": 0.99886,
+          "f1": 0.99943,
+          "support": 875
+        },
+        "HOLD": {
+          "precision": 0.99986,
+          "recall": 1.0,
+          "f1": 0.99993,
+          "support": 6976
+        },
+        "DISCHARGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 870
+        }
+      },
+      "confusion_matrix": [
+        [
+          874,
+          1,
+          0
+        ],
+        [
+          0,
+          6976,
+          0
+        ],
+        [
+          0,
+          0,
+          870
+        ]
+      ],
+      "closed_loop_purchase_cost_yen": 103277163.08,
+      "closed_loop_wear_cost_yen": 61531.86,
+      "closed_loop_net_savings_yen": 198561.17,
+      "oracle_capture_pct": 99.42,
+      "start_soc_pct": 30.0,
+      "end_soc_pct": 30.0
+    },
+    "trainval_to_test": {
+      "n_cells": 576,
+      "unseen_rows": 0,
+      "accuracy": 0.99988,
+      "macro_f1": 0.99978,
+      "per_class": {
+        "CHARGE": {
+          "precision": 1.0,
+          "recall": 0.99884,
+          "f1": 0.99942,
+          "support": 863
+        },
+        "HOLD": {
+          "precision": 0.99985,
+          "recall": 1.0,
+          "f1": 0.99993,
+          "support": 6859
+        },
+        "DISCHARGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 858
+        }
+      },
+      "confusion_matrix": [
+        [
+          862,
+          1,
+          0
+        ],
+        [
+          0,
+          6859,
+          0
+        ],
+        [
+          0,
+          0,
+          858
+        ]
+      ],
+      "closed_loop_purchase_cost_yen": 109347894.97,
+      "closed_loop_wear_cost_yen": 60683.14,
+      "closed_loop_net_savings_yen": 193833.99,
+      "oracle_capture_pct": 99.42,
+      "start_soc_pct": 30.0,
+      "end_soc_pct": 30.0
+    }
+  },
+  "problems_found": [
+    {
+      "id": "P1",
+      "severity": "HIGH (affects interpretation of old results)",
+      "area": "Labels / Tie-breaking",
+      "finding": "Optimal electricity cost is invariant to tie-breaking inside flat TOU blocks, yet changing the tie-breaker (e.g., early charge / late discharge) changes the labels of ~18\u201320% of ALL hours (and 0% overlap on CHARGE/DISCHARGE timing!) while keeping total cost identical.",
+      "affects_old_results": "Yes \u2014 macro F1 in Stages 5\u20137 measures imitation of ONE arbitrary tie-break rule, not uniquely optimal economic timing."
+    },
+    {
+      "id": "P2",
+      "severity": "HIGH (affects interpretation of old results)",
+      "area": "Task triviality / Calendar dominance",
+      "finding": "Under the fixed flat TOU tariff with load >> solar (0 kWh excess solar), a (month, hour, holiday) lookup table gets 0.99978 test macro F1 and 99.42% of LP oracle savings.",
+      "affects_old_results": "Yes \u2014 explains why nearly every model scored >0.99 F1; ML complexity adds little over a calendar lookup under fixed tariffs."
+    },
+    {
+      "id": "P3",
+      "severity": "MODERATE (affects old Stage 5/7 Mode (a) cost numbers)",
+      "area": "Cost simulator Mode (a) reset",
+      "finding": "Non-closed-loop Mode (a) resets SOC hourly, discarding 13,354.1 kWh of paid energy across 296 hours (288 partial-charge 05:00 mornings where LP charges -43.05 kW but discrete simulator executes -90.0 kW).",
+      "affects_old_results": "Yes for Mode (a) cost only (not closed-loop Mode (b), which has 0.0 kWh reset jump). Extension uses Mode (b) exclusively."
+    },
+    {
+      "id": "P4",
+      "severity": "MODERATE (affects old Stage 5a/7 cost weights)",
+      "area": "Counterfactual cost weights",
+      "finding": "Because daytime tariffs are flat, delaying DISCHARGE by 1 hour gives \u00a50.00 LP regret (median \u00a50.00, mean \u00a52.93), giving DISCHARGE ~40x smaller normalized sample weight (0.0257) than HOLD (1.0244) and ~69x smaller than CHARGE (1.7758).",
+      "affects_old_results": "Likely affects CW-LightGBM sensitivity (seen in post-hoc no-SOC drop to 0.92295 F1). Extension must evaluate cost weights under changing JEPX spot prices too."
+    },
+    {
+      "id": "P5",
+      "severity": "MINOR (disclosure required)",
+      "area": "Stage 1 interpolation & maintenance look-ahead",
+      "finding": "3 single-hour gaps were linearly interpolated using t-1 and t+1 (grid_purchase_kw: 2015-11-13 11:00, 2017-09-25 20:00; irradiance_wm2: 2017-01-13 15:00 \u2014 0.007% of rows; irradiance is unused). On the 3 annual maintenance Saturdays, the LP knows the upcoming 07:00 outage and shifts charging 1 h early to 04:00.",
+      "affects_old_results": "Negligible (~3 hours out of 29,040), but disclosed transparently."
+    },
+    {
+      "id": "P6",
+      "severity": "MINOR (disclosure required)",
+      "area": "Stage 5\u20137 evaluation protocol",
+      "finding": "In Stage 5, baselines used default hyperparameters while Stage 6 tuned only CW-LightGBM (and early-stopped at R2). Also, Stage 7's test dates (2017-05 to 2018-04-24) have now been seen once. Finally, terminal battery energy (end-of-horizon SOC value) was not explicitly priced in Stage 7.",
+      "affects_old_results": "Phase 4\u20135 fix all three: equal Optuna budget for all tunable models, explicit terminal SOC valuation, and explicit disclosure that test dates were previously viewed."
+    },
+    {
+      "id": "P7",
+      "severity": "MINOR (data boundary)",
+      "area": "Dataset end date & sensor glitches",
+      "finding": "Published Tsukuba dataset ends on 2018-04-24 23:00 (6 days before end of April 2018). Raw battery SOC (12152) has 655 calibration readings >100% and 541 missing hours (incl. 505 h outage Feb\u2013Mar 2017); Stage 2 LP tracks physical SOC cleanly instead.",
+      "affects_old_results": "No numerical error in Stage 2\u20137; documented for completeness."
+    }
+  ]
+}

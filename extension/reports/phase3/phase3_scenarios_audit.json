@@ -1,0 +1,305 @@
+{
+  "total_runtime_seconds": 292.8,
+  "stage1_7_unchanged_verified": true,
+  "credit": "Spot prices from Japan Electric Power Exchange (JEPX): https://www.jepx.jp/electricpower/market-data/spot/",
+  "scenarios": [
+    {
+      "id": "tou_1x",
+      "price_type": "tou",
+      "solar_scale": 1.0,
+      "is_simulated": false,
+      "sim_note": "Real TOU tariff + real solar 1x",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 2901,
+        "HOLD": 23200,
+        "DISCHARGE": 2903
+      },
+      "class_pcts": {
+        "CHARGE": 10.0,
+        "HOLD": 79.99,
+        "DISCHARGE": 10.01
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 66.89,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 331837412.91,
+      "opt_purchase_cost_yen": 330972532.27,
+      "opt_wear_cost_yen": 205255.11,
+      "opt_net_savings_yen": 659625.53,
+      "equivalent_full_cycles": 629.6,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 225.76,
+          "raw_median_yen": 238.82,
+          "norm_weight_mean": 1.7758
+        },
+        "HOLD": {
+          "raw_mean_yen": 130.52,
+          "raw_median_yen": 63.0,
+          "norm_weight_mean": 1.0244
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 2.93,
+          "raw_median_yen": 0.0,
+          "norm_weight_mean": 0.0257
+        }
+      },
+      "runtime_seconds": 261.73
+    },
+    {
+      "id": "tou_2x",
+      "price_type": "tou",
+      "solar_scale": 2.0,
+      "is_simulated": true,
+      "sim_note": "SIMULATED: solar scaled 2x",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 2901,
+        "HOLD": 23200,
+        "DISCHARGE": 2903
+      },
+      "class_pcts": {
+        "CHARGE": 10.0,
+        "HOLD": 79.99,
+        "DISCHARGE": 10.01
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 133.78,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 326339875.79,
+      "opt_purchase_cost_yen": 325474995.15,
+      "opt_wear_cost_yen": 205255.11,
+      "opt_net_savings_yen": 659625.53,
+      "equivalent_full_cycles": 629.6,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 225.76,
+          "raw_median_yen": 238.82,
+          "norm_weight_mean": 1.7758
+        },
+        "HOLD": {
+          "raw_mean_yen": 130.52,
+          "raw_median_yen": 63.0,
+          "norm_weight_mean": 1.0244
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 2.93,
+          "raw_median_yen": 0.0,
+          "norm_weight_mean": 0.0257
+        }
+      },
+      "runtime_seconds": 261.73,
+      "invariance_max_diff_kw": 0.0
+    },
+    {
+      "id": "tou_5x",
+      "price_type": "tou",
+      "solar_scale": 5.0,
+      "is_simulated": true,
+      "sim_note": "SIMULATED: solar scaled 5x",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 2901,
+        "HOLD": 23200,
+        "DISCHARGE": 2903
+      },
+      "class_pcts": {
+        "CHARGE": 10.0,
+        "HOLD": 79.99,
+        "DISCHARGE": 10.01
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 334.45,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 309847264.42,
+      "opt_purchase_cost_yen": 308982383.78,
+      "opt_wear_cost_yen": 205255.11,
+      "opt_net_savings_yen": 659625.53,
+      "equivalent_full_cycles": 629.6,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 225.76,
+          "raw_median_yen": 238.82,
+          "norm_weight_mean": 1.7758
+        },
+        "HOLD": {
+          "raw_mean_yen": 130.52,
+          "raw_median_yen": 63.0,
+          "norm_weight_mean": 1.0244
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 2.93,
+          "raw_median_yen": 0.0,
+          "norm_weight_mean": 0.0257
+        }
+      },
+      "runtime_seconds": 261.73,
+      "invariance_max_diff_kw": 0.0
+    },
+    {
+      "id": "spot_1x",
+      "price_type": "spot",
+      "solar_scale": 1.0,
+      "is_simulated": true,
+      "sim_note": "SIMULATED: JEPX wholesale spot price (credit: JEPX)",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 4199,
+        "HOLD": 20763,
+        "DISCHARGE": 4042
+      },
+      "class_pcts": {
+        "CHARGE": 14.48,
+        "HOLD": 71.59,
+        "DISCHARGE": 13.94
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 66.89,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 201586442.55,
+      "opt_purchase_cost_yen": 199923717.02,
+      "opt_wear_cost_yen": 297861.18,
+      "opt_net_savings_yen": 1364864.35,
+      "equivalent_full_cycles": 913.7,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 42.67,
+          "raw_median_yen": 19.8,
+          "norm_weight_mean": 0.3345
+        },
+        "HOLD": {
+          "raw_mean_yen": 143.75,
+          "raw_median_yen": 121.74,
+          "norm_weight_mean": 1.179
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 76.91,
+          "raw_median_yen": 27.07,
+          "norm_weight_mean": 0.5628
+        }
+      },
+      "runtime_seconds": 282.16
+    },
+    {
+      "id": "spot_2x",
+      "price_type": "spot",
+      "solar_scale": 2.0,
+      "is_simulated": true,
+      "sim_note": "SIMULATED: JEPX spot price + solar scaled 2x (credit: JEPX)",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 4199,
+        "HOLD": 20763,
+        "DISCHARGE": 4042
+      },
+      "class_pcts": {
+        "CHARGE": 14.48,
+        "HOLD": 71.59,
+        "DISCHARGE": 13.94
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 133.78,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 198342693.61,
+      "opt_purchase_cost_yen": 196679968.07,
+      "opt_wear_cost_yen": 297861.18,
+      "opt_net_savings_yen": 1364864.35,
+      "equivalent_full_cycles": 913.7,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 42.67,
+          "raw_median_yen": 19.8,
+          "norm_weight_mean": 0.3345
+        },
+        "HOLD": {
+          "raw_mean_yen": 143.75,
+          "raw_median_yen": 121.74,
+          "norm_weight_mean": 1.179
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 76.91,
+          "raw_median_yen": 27.07,
+          "norm_weight_mean": 0.5628
+        }
+      },
+      "runtime_seconds": 282.16,
+      "invariance_max_diff_kw": 0.0
+    },
+    {
+      "id": "spot_5x",
+      "price_type": "spot",
+      "solar_scale": 5.0,
+      "is_simulated": true,
+      "sim_note": "SIMULATED: JEPX spot price + solar scaled 5x (credit: JEPX)",
+      "n_features": 58,
+      "splits_model_ready": {
+        "train": 11454,
+        "val": 8721,
+        "test": 8580
+      },
+      "class_counts": {
+        "CHARGE": 4199,
+        "HOLD": 20763,
+        "DISCHARGE": 4042
+      },
+      "class_pcts": {
+        "CHARGE": 14.48,
+        "HOLD": 71.59,
+        "DISCHARGE": 13.94
+      },
+      "curtailed_solar_kwh": 0.0,
+      "max_solar_kw": 334.45,
+      "excess_solar_hours_before_batt": 0,
+      "no_batt_cost_yen": 188611446.77,
+      "opt_purchase_cost_yen": 186948721.23,
+      "opt_wear_cost_yen": 297861.18,
+      "opt_net_savings_yen": 1364864.35,
+      "equivalent_full_cycles": 913.7,
+      "train_cost_weights_by_class": {
+        "CHARGE": {
+          "raw_mean_yen": 42.67,
+          "raw_median_yen": 19.8,
+          "norm_weight_mean": 0.3345
+        },
+        "HOLD": {
+          "raw_mean_yen": 143.75,
+          "raw_median_yen": 121.74,
+          "norm_weight_mean": 1.179
+        },
+        "DISCHARGE": {
+          "raw_mean_yen": 76.91,
+          "raw_median_yen": 27.07,
+          "norm_weight_mean": 0.5628
+        }
+      },
+      "runtime_seconds": 282.16,
+      "invariance_max_diff_kw": 0.0
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "evaluation_type": "ONE-SHOT FINAL TEST (no post-test changes)",
+  "test_period": "2017-05-01 00:00:00 to 2018-04-24 23:00:00",
+  "test_total_hours": 8616,
+  "test_valid_label_hours": 8605,
+  "test_model_ready_hours": 8580,
+  "trainval_rows": 20175,
+  "trainval_cost_weights": {
+    "runtime_seconds": 141.94,
+    "n_rows": 20175,
+    "capped_at": "2017-04-30 23:00:00",
+    "clip_low_yen": 0.1,
+    "clip_high_yen": 276.03,
+    "mean_weight": 1.0,
+    "min_weight": 0.0009,
+    "max_weight": 2.3607
+  },
+  "frozen_config_used": {
+    "model_mode": "lgbm_cost_weighted",
+    "lgbm_params": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "max_depth": -1,
+      "min_child_samples": 20,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0
+    },
+    "weight_mode": "cost_weight_only",
+    "feature_mode": "stage3_37_features",
+    "selected_features": null,
+    "decision_thresholds": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "random_seed": 42,
+    "val_macro_f1": 1.0,
+    "train_wf_cv_macro_f1": 0.96921,
+    "val_closed_loop_net_sav_yen": 198561.17,
+    "stopped_reason": "2_consecutive_rounds_gain_below_0.005",
+    "rounds_executed": 2,
+    "skipped_due_to_early_stop": [
+      "R3: Decision Thresholds",
+      "R4: New Features",
+      "R5: Feature Selection",
+      "R6: Soft-Voting Ensemble"
+    ]
+  },
+  "baselines_cost_test": {
+    "no_battery_purchase_cost_yen": 109602412.1,
+    "historical_actual_purchase_cost_yen": 109738966.27,
+    "lp_oracle_purchase_cost_yen": 109346336.85,
+    "lp_oracle_wear_cost_yen": 61107.5,
+    "lp_oracle_net_savings_after_wear_yen": 194967.75
+  },
+  "models": [
+    {
+      "model": "Majority Class",
+      "mode_a_opt_soc": {
+        "macro_f1": 0.29618,
+        "accuracy": 0.79942,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 0.79942,
+            "recall": 1.0,
+            "f1": 0.88853,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            863,
+            0
+          ],
+          [
+            0,
+            6859,
+            0
+          ],
+          [
+            0,
+            858,
+            0
+          ]
+        ],
+        "purchase_cost_yen": 109602412.1,
+        "wear_cost_yen": 0.0,
+        "net_savings_after_wear_yen": 0.0,
+        "savings_capture_pct": 0.0,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      },
+      "mode_b_closed_loop": {
+        "macro_f1": 0.29618,
+        "accuracy": 0.79942,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 0.79942,
+            "recall": 1.0,
+            "f1": 0.88853,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            863,
+            0
+          ],
+          [
+            0,
+            6859,
+            0
+          ],
+          [
+            0,
+            858,
+            0
+          ]
+        ],
+        "purchase_cost_yen": 109602412.1,
+        "wear_cost_yen": 0.0,
+        "purchase_savings_vs_no_batt_yen": 0.0,
+        "net_savings_after_wear_yen": 0.0,
+        "cost_gap_vs_oracle_yen": 256075.25,
+        "savings_capture_pct": 0.0,
+        "throughput_kwh": 0.0,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 30.0
+      }
+    },
+    {
+      "model": "Simple Rule (Naive TOU)",
+      "mode_a_opt_soc": {
+        "macro_f1": 0.76307,
+        "accuracy": 0.76515,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.29986,
+            "recall": 1.0,
+            "f1": 0.46137,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 1.0,
+            "recall": 0.70623,
+            "f1": 0.82782,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            863,
+            0,
+            0
+          ],
+          [
+            2015,
+            4844,
+            0
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 112311440.03,
+        "wear_cost_yen": 158296.61,
+        "net_savings_after_wear_yen": -2867324.55,
+        "savings_capture_pct": -1470.67,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      },
+      "mode_b_closed_loop": {
+        "macro_f1": 0.62379,
+        "accuracy": 0.79814,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 0.87407,
+            "recall": 0.87331,
+            "f1": 0.87369,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 0.99536,
+            "recall": 1.0,
+            "f1": 0.99767,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            863,
+            0
+          ],
+          [
+            865,
+            5990,
+            4
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 109349500.01,
+        "wear_cost_yen": 61080.18,
+        "purchase_savings_vs_no_batt_yen": 252912.09,
+        "net_savings_after_wear_yen": 191831.91,
+        "cost_gap_vs_oracle_yen": 3163.16,
+        "savings_capture_pct": 98.39,
+        "throughput_kwh": 122160.36,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      }
+    },
+    {
+      "model": "LightGBM (plain)",
+      "mode_a_opt_soc": {
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "per_class": {
+          "CHARGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            863,
+            0,
+            0
+          ],
+          [
+            0,
+            6859,
+            0
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 109558547.03,
+        "wear_cost_yen": 67621.62,
+        "net_savings_after_wear_yen": -23756.55,
+        "savings_capture_pct": -12.18,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      },
+      "mode_b_closed_loop": {
+        "macro_f1": 0.99891,
+        "accuracy": 0.99942,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.99884,
+            "recall": 0.99884,
+            "f1": 0.99884,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 0.99985,
+            "recall": 0.99942,
+            "f1": 0.99964,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 0.99652,
+            "recall": 1.0,
+            "f1": 0.99825,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            862,
+            1,
+            0
+          ],
+          [
+            1,
+            6855,
+            3
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 109348225.1,
+        "wear_cost_yen": 60895.32,
+        "purchase_savings_vs_no_batt_yen": 254187.0,
+        "net_savings_after_wear_yen": 193291.68,
+        "cost_gap_vs_oracle_yen": 1888.25,
+        "savings_capture_pct": 99.14,
+        "throughput_kwh": 121790.64,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      }
+    },
+    {
+      "model": "LightGBM (cost-weighted)",
+      "mode_a_opt_soc": {
+        "macro_f1": 0.99978,
+        "accuracy": 0.99988,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.99884,
+            "recall": 1.0,
+            "f1": 0.99942,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 1.0,
+            "recall": 0.99985,
+            "f1": 0.99993,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            863,
+            0,
+            0
+          ],
+          [
+            1,
+            6858,
+            0
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 109559913.23,
+        "wear_cost_yen": 67666.62,
+        "net_savings_after_wear_yen": -25167.75,
+        "savings_capture_pct": -12.91,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      },
+      "mode_b_closed_loop": {
+        "macro_f1": 0.99913,
+        "accuracy": 0.99953,
+        "per_class": {
+          "CHARGE": {
+            "precision": 0.99884,
+            "recall": 1.0,
+            "f1": 0.99942,
+            "support": 863
+          },
+          "HOLD": {
+            "precision": 1.0,
+            "recall": 0.99942,
+            "f1": 0.99971,
+            "support": 6859
+          },
+          "DISCHARGE": {
+            "precision": 0.99652,
+            "recall": 1.0,
+            "f1": 0.99825,
+            "support": 858
+          }
+        },
+        "confusion_matrix": [
+          [
+            863,
+            0,
+            0
+          ],
+          [
+            1,
+            6855,
+            3
+          ],
+          [
+            0,
+            0,
+            858
+          ]
+        ],
+        "purchase_cost_yen": 109347813.08,
+        "wear_cost_yen": 60949.23,
+        "purchase_savings_vs_no_batt_yen": 254599.02,
+        "net_savings_after_wear_yen": 193649.8,
+        "cost_gap_vs_oracle_yen": 1476.23,
+        "savings_capture_pct": 99.32,
+        "throughput_kwh": 121898.46,
+        "min_soc_pct": 30.0,
+        "max_soc_pct": 95.0
+      }
+    }
+  ]
+}

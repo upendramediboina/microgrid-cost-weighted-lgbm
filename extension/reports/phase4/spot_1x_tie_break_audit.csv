@@ -1,0 +1,6 @@
+scheme,charge_mode,discharge_mode,tie_eps,purchase_cost_yen,wear_cost_yen,total_econ_cost_yen,cost_diff_vs_orig_yen,hours_changed_vs_orig,pct_identical_vs_orig,charge_label_overlap_pct,discharge_label_overlap_pct,macro_f1_vs_orig,runtime_s
+orig_late_chg_early_dis,late,early,0.0001,199923717.02,297861.18,200221578.2,0.0,0,100.0,100.0,100.0,1.0,11.05
+early_chg_early_dis,early,early,0.0001,199923717.02,297861.18,200221578.2,0.0,724,97.504,91.38,100.0,0.96545,3.73
+late_chg_late_dis,late,late,0.0001,199923717.02,297861.18,200221578.2,0.0,633,97.818,100.0,92.16,0.96881,3.29
+early_chg_late_dis,early,late,0.0001,199923717.02,297861.18,200221578.2,0.0,1357,95.321,91.38,92.16,0.93427,3.51
+no_tie_break_eps_0,none,none,0.0,199923717.02,297861.18,200221578.2,0.0,448,98.455,96.36,98.24,0.9784,3.21

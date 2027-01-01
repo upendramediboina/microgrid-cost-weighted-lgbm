@@ -1,0 +1,565 @@
+{
+  "frozen_before_phase5_test": true,
+  "test_set_evaluated": false,
+  "prior_test_exposure_disclosure": "The test dates (2017-05-01 to 2018-04-24) were already viewed once in Stage 7 of the original project for tou_1x. All extension model choices below were selected strictly on validation (2016-05-01 to 2017-04-30).",
+  "scenarios_to_test": [
+    "tou_1x",
+    "spot_1x"
+  ],
+  "solar_scaled_scenarios_note": "tou_2x, tou_5x, spot_2x, spot_5x files retained; exact LP invariance verified (max |dP| = 0.000e+00 kW).",
+  "main_model": {
+    "name": "LightGBM (cost-weighted)",
+    "model_key": "lgbm_cw",
+    "soc_mode": "with_soc",
+    "tou_1x": {
+      "model": "LightGBM (cost-weighted)",
+      "model_key": "lgbm_cw",
+      "soc_mode": "with_soc",
+      "selected_variant": "default",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 31
+      },
+      "saved_path": "extension/models/phase4/tou_1x_v2/lgbm_cw_with_soc_default.joblib",
+      "val_macro_f1": 0.75075,
+      "val_cl_oracle_capture_pct": 39.9
+    },
+    "spot_1x": {
+      "model": "LightGBM (cost-weighted)",
+      "model_key": "lgbm_cw",
+      "soc_mode": "with_soc",
+      "selected_variant": "tuned",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.1785436060870726,
+        "num_leaves": 50,
+        "max_depth": 7,
+        "min_child_samples": 10,
+        "subsample": 0.7467983561008608,
+        "colsample_bytree": 0.7174250836504598
+      },
+      "saved_path": "extension/models/phase4/spot_1x/lgbm_cw_with_soc.joblib",
+      "val_macro_f1": 0.8649,
+      "val_cl_oracle_capture_pct": 90.49
+    }
+  },
+  "comparison_models": {
+    "fixed_baselines": [
+      "Fair Domain Rule",
+      "Lookup (month, hour, hol)"
+    ],
+    "ml_models_with_and_without_soc": [
+      "Decision Tree",
+      "k-NN (scaled)",
+      "Random Forest",
+      "XGBoost",
+      "CatBoost",
+      "LSTM (24h seq, scaled)",
+      "LightGBM (plain)",
+      "Soft-Vote Ensemble (4 trees)"
+    ],
+    "selected_specs_tou_1x": {
+      "dt__with_soc": {
+        "model": "Decision Tree",
+        "model_key": "dt",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "max_depth": 6,
+          "min_samples_leaf": 29,
+          "criterion": "gini"
+        },
+        "saved_path": "extension/models/phase4/tou_1x/dt_with_soc.joblib",
+        "val_macro_f1": 0.85252,
+        "val_cl_oracle_capture_pct": 80.47
+      },
+      "dt__no_soc": {
+        "model": "Decision Tree",
+        "model_key": "dt",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "max_depth": 6,
+          "min_samples_leaf": 29,
+          "criterion": "gini"
+        },
+        "saved_path": "extension/models/phase4/tou_1x/dt_no_soc.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "knn__with_soc": {
+        "model": "k-NN (scaled)",
+        "model_key": "knn",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_neighbors": 3,
+          "weights": "distance",
+          "p": 1
+        },
+        "saved_path": "extension/models/phase4/tou_1x/knn_with_soc.joblib",
+        "val_macro_f1": 0.98851,
+        "val_cl_oracle_capture_pct": 97.02
+      },
+      "knn__no_soc": {
+        "model": "k-NN (scaled)",
+        "model_key": "knn",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_neighbors": 3,
+          "weights": "distance",
+          "p": 1
+        },
+        "saved_path": "extension/models/phase4/tou_1x/knn_no_soc.joblib",
+        "val_macro_f1": 0.98701,
+        "val_cl_oracle_capture_pct": 97.27
+      },
+      "rf__with_soc": {
+        "model": "Random Forest",
+        "model_key": "rf",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/rf_with_soc_default.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "rf__no_soc": {
+        "model": "Random Forest",
+        "model_key": "rf",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/rf_no_soc_default.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "xgb__with_soc": {
+        "model": "XGBoost",
+        "model_key": "xgb",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 6,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/xgb_with_soc_default.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "xgb__no_soc": {
+        "model": "XGBoost",
+        "model_key": "xgb",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 6,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/xgb_no_soc_default.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "cat__with_soc": {
+        "model": "CatBoost",
+        "model_key": "cat",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/cat_with_soc_default.joblib",
+        "val_macro_f1": 0.99893,
+        "val_cl_oracle_capture_pct": 99.44
+      },
+      "cat__no_soc": {
+        "model": "CatBoost",
+        "model_key": "cat",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/cat_no_soc_default.joblib",
+        "val_macro_f1": 0.99979,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "lgbm_plain__with_soc": {
+        "model": "LightGBM (plain)",
+        "model_key": "lgbm_plain",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.03050945891610522,
+          "num_leaves": 29,
+          "max_depth": 7,
+          "min_child_samples": 20,
+          "subsample": 0.7873687420594125,
+          "colsample_bytree": 0.8835558684167139
+        },
+        "saved_path": "extension/models/phase4/tou_1x/lgbm_plain_with_soc.joblib",
+        "val_macro_f1": 0.99936,
+        "val_cl_oracle_capture_pct": 99.42
+      },
+      "lgbm_plain__no_soc": {
+        "model": "LightGBM (plain)",
+        "model_key": "lgbm_plain",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.03050945891610522,
+          "num_leaves": 29,
+          "max_depth": 7,
+          "min_child_samples": 20,
+          "subsample": 0.7873687420594125,
+          "colsample_bytree": 0.8835558684167139
+        },
+        "saved_path": "extension/models/phase4/tou_1x/lgbm_plain_no_soc.joblib",
+        "val_macro_f1": 0.76847,
+        "val_cl_oracle_capture_pct": 31.04
+      },
+      "lgbm_cw__with_soc": {
+        "model": "LightGBM (cost-weighted)",
+        "model_key": "lgbm_cw",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 31
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/lgbm_cw_with_soc_default.joblib",
+        "val_macro_f1": 0.75075,
+        "val_cl_oracle_capture_pct": 39.9
+      },
+      "lgbm_cw__no_soc": {
+        "model": "LightGBM (cost-weighted)",
+        "model_key": "lgbm_cw",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 31
+        },
+        "saved_path": "extension/models/phase4/tou_1x_v2/lgbm_cw_no_soc_default.joblib",
+        "val_macro_f1": 0.7187,
+        "val_cl_oracle_capture_pct": 33.36
+      },
+      "lstm__with_soc": {
+        "model": "LSTM (24h seq, scaled)",
+        "model_key": "lstm",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.12091911765228765,
+          "lr": 0.002413406406275552,
+          "batch_size": 256
+        },
+        "saved_path": "extension/models/phase4/tou_1x/lstm_with_soc.pt",
+        "val_macro_f1": 0.99914,
+        "val_cl_oracle_capture_pct": 99.55
+      },
+      "lstm__no_soc": {
+        "model": "LSTM (24h seq, scaled)",
+        "model_key": "lstm",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "hidden": 64,
+          "layers": 1,
+          "dropout": 0.12091911765228765,
+          "lr": 0.002413406406275552,
+          "batch_size": 256
+        },
+        "saved_path": "extension/models/phase4/tou_1x/lstm_no_soc.pt",
+        "val_macro_f1": 0.99978,
+        "val_cl_oracle_capture_pct": 99.37
+      }
+    },
+    "selected_specs_spot_1x": {
+      "dt__with_soc": {
+        "model": "Decision Tree",
+        "model_key": "dt",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "max_depth": 9,
+          "min_samples_leaf": 22,
+          "criterion": "entropy"
+        },
+        "saved_path": "extension/models/phase4/spot_1x/dt_with_soc.joblib",
+        "val_macro_f1": 0.85971,
+        "val_cl_oracle_capture_pct": 87.45
+      },
+      "dt__no_soc": {
+        "model": "Decision Tree",
+        "model_key": "dt",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "max_depth": 9,
+          "min_samples_leaf": 22,
+          "criterion": "entropy"
+        },
+        "saved_path": "extension/models/phase4/spot_1x/dt_no_soc.joblib",
+        "val_macro_f1": 0.86891,
+        "val_cl_oracle_capture_pct": 84.85
+      },
+      "knn__with_soc": {
+        "model": "k-NN (scaled)",
+        "model_key": "knn",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_neighbors": 7,
+          "weights": "uniform",
+          "p": 1
+        },
+        "saved_path": "extension/models/phase4/spot_1x/knn_with_soc.joblib",
+        "val_macro_f1": 0.66188,
+        "val_cl_oracle_capture_pct": 53.05
+      },
+      "knn__no_soc": {
+        "model": "k-NN (scaled)",
+        "model_key": "knn",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_neighbors": 7,
+          "weights": "uniform",
+          "p": 1
+        },
+        "saved_path": "extension/models/phase4/spot_1x/knn_no_soc.joblib",
+        "val_macro_f1": 0.66176,
+        "val_cl_oracle_capture_pct": 48.93
+      },
+      "rf__with_soc": {
+        "model": "Random Forest",
+        "model_key": "rf",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 150,
+          "max_depth": 17,
+          "min_samples_leaf": 4,
+          "max_features": 0.5
+        },
+        "saved_path": "extension/models/phase4/spot_1x/rf_with_soc.joblib",
+        "val_macro_f1": 0.86033,
+        "val_cl_oracle_capture_pct": 87.58
+      },
+      "rf__no_soc": {
+        "model": "Random Forest",
+        "model_key": "rf",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 150,
+          "max_depth": 17,
+          "min_samples_leaf": 4,
+          "max_features": 0.5
+        },
+        "saved_path": "extension/models/phase4/spot_1x/rf_no_soc.joblib",
+        "val_macro_f1": 0.87461,
+        "val_cl_oracle_capture_pct": 87.22
+      },
+      "xgb__with_soc": {
+        "model": "XGBoost",
+        "model_key": "xgb",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 6,
+          "learning_rate": 0.05,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/xgb_with_soc_default.joblib",
+        "val_macro_f1": 0.87104,
+        "val_cl_oracle_capture_pct": 90.27
+      },
+      "xgb__no_soc": {
+        "model": "XGBoost",
+        "model_key": "xgb",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 5,
+          "learning_rate": 0.03946459061753209,
+          "subsample": 0.7158467632766872,
+          "colsample_bytree": 0.9916781935398092
+        },
+        "saved_path": "extension/models/phase4/spot_1x/xgb_no_soc.joblib",
+        "val_macro_f1": 0.88054,
+        "val_cl_oracle_capture_pct": 84.85
+      },
+      "cat__with_soc": {
+        "model": "CatBoost",
+        "model_key": "cat",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/cat_with_soc_default.joblib",
+        "val_macro_f1": 0.85247,
+        "val_cl_oracle_capture_pct": 85.96
+      },
+      "cat__no_soc": {
+        "model": "CatBoost",
+        "model_key": "cat",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/cat_no_soc_default.joblib",
+        "val_macro_f1": 0.87144,
+        "val_cl_oracle_capture_pct": 83.73
+      },
+      "lgbm_plain__with_soc": {
+        "model": "LightGBM (plain)",
+        "model_key": "lgbm_plain",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 31
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/lgbm_plain_with_soc_default.joblib",
+        "val_macro_f1": 0.86449,
+        "val_cl_oracle_capture_pct": 89.91
+      },
+      "lgbm_plain__no_soc": {
+        "model": "LightGBM (plain)",
+        "model_key": "lgbm_plain",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 31
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/lgbm_plain_no_soc_default.joblib",
+        "val_macro_f1": 0.88052,
+        "val_cl_oracle_capture_pct": 83.8
+      },
+      "lgbm_cw__with_soc": {
+        "model": "LightGBM (cost-weighted)",
+        "model_key": "lgbm_cw",
+        "soc_mode": "with_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.1785436060870726,
+          "num_leaves": 50,
+          "max_depth": 7,
+          "min_child_samples": 10,
+          "subsample": 0.7467983561008608,
+          "colsample_bytree": 0.7174250836504598
+        },
+        "saved_path": "extension/models/phase4/spot_1x/lgbm_cw_with_soc.joblib",
+        "val_macro_f1": 0.8649,
+        "val_cl_oracle_capture_pct": 90.49
+      },
+      "lgbm_cw__no_soc": {
+        "model": "LightGBM (cost-weighted)",
+        "model_key": "lgbm_cw",
+        "soc_mode": "no_soc",
+        "selected_variant": "tuned",
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.1785436060870726,
+          "num_leaves": 50,
+          "max_depth": 7,
+          "min_child_samples": 10,
+          "subsample": 0.7467983561008608,
+          "colsample_bytree": 0.7174250836504598
+        },
+        "saved_path": "extension/models/phase4/spot_1x/lgbm_cw_no_soc.joblib",
+        "val_macro_f1": 0.87661,
+        "val_cl_oracle_capture_pct": 86.5
+      },
+      "lstm__with_soc": {
+        "model": "LSTM (24h seq, scaled)",
+        "model_key": "lstm",
+        "soc_mode": "with_soc",
+        "selected_variant": "default",
+        "params": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.2,
+          "lr": 0.001,
+          "batch_size": 128
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/lstm_with_soc_default.pt",
+        "val_macro_f1": 0.83362,
+        "val_cl_oracle_capture_pct": 77.66
+      },
+      "lstm__no_soc": {
+        "model": "LSTM (24h seq, scaled)",
+        "model_key": "lstm",
+        "soc_mode": "no_soc",
+        "selected_variant": "default",
+        "params": {
+          "hidden": 64,
+          "layers": 2,
+          "dropout": 0.2,
+          "lr": 0.001,
+          "batch_size": 128
+        },
+        "saved_path": "extension/models/phase4/spot_1x_v2/lstm_no_soc_default.pt",
+        "val_macro_f1": 0.84987,
+        "val_cl_oracle_capture_pct": 77.69
+      }
+    }
+  },
+  "metrics_locked_for_phase5": [
+    "closed_loop_mode_b_only",
+    "macro_f1",
+    "per_class_f1 (CHARGE, HOLD, DISCHARGE)",
+    "accuracy",
+    "tie_aware_acc_0.1_yen",
+    "tie_aware_acc_1.0_yen",
+    "tie_aware_acc_10.0_yen",
+    "purchase_cost_yen",
+    "wear_cost_yen",
+    "terminal_soc_value_yen",
+    "adjusted_net_savings_yen",
+    "oracle_capture_pct",
+    "weekly_block_bootstrap_95_ci (B=2000)",
+    "paired_differences_between_models",
+    "f1_vs_cost_scatter_and_spearman_rank_correlation",
+    "sensitivity_analysis (battery_capacity, efficiency, wear_cost)"
+  ],
+  "selection_rule": "Default vs 15-trial Optuna tuned selected strictly on val_macro_f1 (ties prefer default).",
+  "spot_price_credit": "Japan Electric Power Exchange (JEPX): https://www.jepx.jp/electricpower/market-data/spot/"
+}

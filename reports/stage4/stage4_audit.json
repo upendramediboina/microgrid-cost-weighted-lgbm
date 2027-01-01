@@ -1,0 +1,43 @@
+{
+  "shuffled": false,
+  "scaler_type": "sklearn.preprocessing.StandardScaler",
+  "scaler_fit_on": "train_only",
+  "n_features": 37,
+  "splits": {
+    "train": {
+      "start": "2015-01-08 00:00",
+      "end": "2016-04-30 23:00",
+      "model_ready_rows": 11454,
+      "share_pct": 39.83,
+      "class_counts": {
+        "CHARGE": 1151,
+        "HOLD": 9157,
+        "DISCHARGE": 1146
+      },
+      "scaled_mean_abs_max": 8.685e-16,
+      "scaled_std_max_err": 2.22e-16
+    },
+    "val": {
+      "start": "2016-05-01 00:00",
+      "end": "2017-04-30 23:00",
+      "model_ready_rows": 8721,
+      "share_pct": 30.33,
+      "class_counts": {
+        "CHARGE": 875,
+        "HOLD": 6976,
+        "DISCHARGE": 870
+      },
+      "scaled_mean_abs_max": 0.9608,
+      "scaled_std_max_err": 0.2211
+    },
+    "test_locked": {
+      "start": "2017-05-01 00:00",
+      "end": "2018-04-24 23:00",
+      "model_ready_rows": 8580,
+      "share_pct": 29.84,
+      "status": "LOCKED until Stage 7 (see test_lock.json)"
+    }
+  },
+  "total_model_ready_rows": 28755,
+  "test_lock_manifest": "<PROJECT_ROOT>"
+}

@@ -1,0 +1,17 @@
+scenario,model,model_key,soc_mode,default_val_macro_f1,default_cl_capture_pct,default_cl_net_sav_yen,tuned_val_macro_f1,tuned_cl_capture_pct,tuned_cl_net_sav_yen,winner
+tou_1x,Decision Tree,dt,with_soc,0.85041,80.58,160922.19,0.85252,80.47,160700.09,tuned
+tou_1x,Decision Tree,dt,no_soc,0.98719,93.53,186783.77,0.99979,99.42,198561.17,tuned
+tou_1x,k-NN (scaled),knn,with_soc,0.94834,88.63,176998.05,0.98851,97.02,193765.38,tuned
+tou_1x,k-NN (scaled),knn,no_soc,0.96254,92.88,185484.09,0.98701,97.27,194259.47,tuned
+tou_1x,Random Forest,rf,with_soc,0.99979,99.42,198561.17,0.99742,99.43,198581.27,default
+tou_1x,Random Forest,rf,no_soc,0.99979,99.42,198561.17,0.99979,99.42,198561.17,default
+tou_1x,XGBoost,xgb,with_soc,0.99979,99.42,198561.17,0.99979,99.42,198561.17,default
+tou_1x,XGBoost,xgb,no_soc,0.99979,99.42,198561.17,0.99979,99.42,198561.17,default
+tou_1x,CatBoost,cat,with_soc,0.99893,99.44,198594.69,0.99893,99.44,198594.69,default
+tou_1x,CatBoost,cat,no_soc,0.99979,99.42,198561.17,0.99979,99.42,198561.17,default
+tou_1x,LightGBM (plain),lgbm_plain,with_soc,0.99893,99.42,198561.17,0.99936,99.42,198561.17,tuned
+tou_1x,LightGBM (plain),lgbm_plain,no_soc,0.76646,31.04,61997.38,0.76847,31.04,61997.38,tuned
+tou_1x,LightGBM (cost-weighted),lgbm_cw,with_soc,0.75075,39.9,79683.21,0.71001,19.24,38427.82,default
+tou_1x,LightGBM (cost-weighted),lgbm_cw,no_soc,0.7187,33.36,66632.51,0.70981,41.95,83772.83,default
+tou_1x,"LSTM (24h seq, scaled)",lstm,with_soc,0.99785,99.39,198485.37,0.99914,99.55,198818.41,tuned
+tou_1x,"LSTM (24h seq, scaled)",lstm,no_soc,0.99182,98.31,196334.27,0.99978,99.37,198455.54,tuned

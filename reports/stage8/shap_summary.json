@@ -1,0 +1,130 @@
+{
+  "n_test_rows_sampled": 2000,
+  "random_seed": 42,
+  "stage7_files_unchanged_verified": true,
+  "note": "The fixed TOU tariff makes the prediction task largely calendar-driven. Do not claim cost-weighted LightGBM is best or significantly better.",
+  "top_10_cw_lgbm": {
+    "hour_sin": {
+      "mean_abs_shap_charge": 2.82508,
+      "mean_abs_shap_hold": 2.31846,
+      "mean_abs_shap_discharge": 0.04076,
+      "mean_abs_shap_overall": 1.7281
+    },
+    "soc_start_pct": {
+      "mean_abs_shap_charge": 0.02843,
+      "mean_abs_shap_hold": 2.5397,
+      "mean_abs_shap_discharge": 2.27161,
+      "mean_abs_shap_overall": 1.61325
+    },
+    "tariff_tier_id": {
+      "mean_abs_shap_charge": 0.22716,
+      "mean_abs_shap_hold": 0.47386,
+      "mean_abs_shap_discharge": 0.75415,
+      "mean_abs_shap_overall": 0.48506
+    },
+    "is_low_price_day": {
+      "mean_abs_shap_charge": 0.64444,
+      "mean_abs_shap_hold": 0.57149,
+      "mean_abs_shap_discharge": 0.0,
+      "mean_abs_shap_overall": 0.40531
+    },
+    "hour": {
+      "mean_abs_shap_charge": 0.30368,
+      "mean_abs_shap_hold": 0.36904,
+      "mean_abs_shap_discharge": 0.09205,
+      "mean_abs_shap_overall": 0.25492
+    },
+    "tariff_yen_kwh": {
+      "mean_abs_shap_charge": 0.34438,
+      "mean_abs_shap_hold": 0.08505,
+      "mean_abs_shap_discharge": 0.18005,
+      "mean_abs_shap_overall": 0.20316
+    },
+    "hour_cos": {
+      "mean_abs_shap_charge": 0.01701,
+      "mean_abs_shap_hold": 0.09534,
+      "mean_abs_shap_discharge": 0.46532,
+      "mean_abs_shap_overall": 0.19256
+    },
+    "solar_lag_2h": {
+      "mean_abs_shap_charge": 0.00257,
+      "mean_abs_shap_hold": 0.0086,
+      "mean_abs_shap_discharge": 0.43741,
+      "mean_abs_shap_overall": 0.14953
+    },
+    "load_roll_std_3h": {
+      "mean_abs_shap_charge": 0.0097,
+      "mean_abs_shap_hold": 0.06439,
+      "mean_abs_shap_discharge": 0.27871,
+      "mean_abs_shap_overall": 0.1176
+    },
+    "load_roll_std_24h": {
+      "mean_abs_shap_charge": 0.2293,
+      "mean_abs_shap_hold": 0.08379,
+      "mean_abs_shap_discharge": 0.00145,
+      "mean_abs_shap_overall": 0.10485
+    }
+  },
+  "top_10_plain_lgbm": {
+    "soc_start_pct": {
+      "mean_abs_shap_charge": 0.04873,
+      "mean_abs_shap_hold": 4.15892,
+      "mean_abs_shap_discharge": 2.5656,
+      "mean_abs_shap_overall": 2.25775
+    },
+    "hour_sin": {
+      "mean_abs_shap_charge": 3.24185,
+      "mean_abs_shap_hold": 1.42031,
+      "mean_abs_shap_discharge": 0.04073,
+      "mean_abs_shap_overall": 1.56763
+    },
+    "hour_cos": {
+      "mean_abs_shap_charge": 0.00041,
+      "mean_abs_shap_hold": 0.04279,
+      "mean_abs_shap_discharge": 1.51363,
+      "mean_abs_shap_overall": 0.51894
+    },
+    "tariff_tier_id": {
+      "mean_abs_shap_charge": 0.10835,
+      "mean_abs_shap_hold": 0.62838,
+      "mean_abs_shap_discharge": 0.52067,
+      "mean_abs_shap_overall": 0.41913
+    },
+    "is_low_price_day": {
+      "mean_abs_shap_charge": 0.56651,
+      "mean_abs_shap_hold": 0.53853,
+      "mean_abs_shap_discharge": 0.00117,
+      "mean_abs_shap_overall": 0.36874
+    },
+    "hour": {
+      "mean_abs_shap_charge": 0.03986,
+      "mean_abs_shap_hold": 0.40288,
+      "mean_abs_shap_discharge": 0.28546,
+      "mean_abs_shap_overall": 0.24273
+    },
+    "load_lag_168h": {
+      "mean_abs_shap_charge": 0.09973,
+      "mean_abs_shap_hold": 0.00518,
+      "mean_abs_shap_discharge": 0.0549,
+      "mean_abs_shap_overall": 0.05327
+    },
+    "load_lag_1h": {
+      "mean_abs_shap_charge": 0.13597,
+      "mean_abs_shap_hold": 0.02131,
+      "mean_abs_shap_discharge": 0.00022,
+      "mean_abs_shap_overall": 0.0525
+    },
+    "month_cos": {
+      "mean_abs_shap_charge": 1e-05,
+      "mean_abs_shap_hold": 0.09674,
+      "mean_abs_shap_discharge": 0.04199,
+      "mean_abs_shap_overall": 0.04625
+    },
+    "load_roll_std_24h": {
+      "mean_abs_shap_charge": 0.08342,
+      "mean_abs_shap_hold": 0.03397,
+      "mean_abs_shap_discharge": 1e-05,
+      "mean_abs_shap_overall": 0.03913
+    }
+  }
+}

@@ -1,0 +1,30 @@
+% Paper-ready LaTeX table (requires \usepackage{booktabs})
+\begin{table*}[t]
+\centering
+\caption{Closed-loop Mode (b) test results on the Tsukuba microgrid (2017-05-01 to 2018-04-24, 8,580 model-ready hours). Costs include only physically energy-conserving closed-loop simulation. Rows marked POST-HOC were evaluated after the one-shot Stage~7 test. Because the fixed TOU tariff makes the task largely calendar-driven, cost-weighted LightGBM is not claimed to be best or significantly better.}
+\label{tab:final_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Protocol & Acc & Macro F1 & Chg F1 & Hold F1 & Dis F1 & Purchase Cost (JPY) & Net Savings (JPY) [\%] \\
+\midrule
+LP Oracle (upper bound) & Reference (full-horizon LP) & — & — & — & — & — & 109,346,337 & 194,968 (100.00\%) \\
+No-Battery Baseline & Reference (no storage) & — & — & — & — & — & 109,602,412 & 0 (0.00\%) \\
+Historical Actual Operation & Reference (observed BEMS) & — & — & — & — & — & 109,738,966 & -136,554 \\
+Majority Class & POST-HOC & 0.79942 & 0.29618 & 0.00000 & 0.88853 & 0.00000 & 109,602,412 & 0 (0.00\%) \\
+Simple Rule (Naive TOU) & POST-HOC & 0.79814 & 0.62379 & 0.00000 & 0.87369 & 0.99767 & 109,349,500 & 191,832 (98.39\%) \\
+Decision Tree (depth=4, 3 feats) & POST-HOC & 0.94674 & 0.90028 & 0.99768 & 0.96668 & 0.73647 & 109,358,794 & 182,723 (93.72\%) \\
+Lookup Table (hour, holiday) & POST-HOC & 0.94744 & 0.90144 & 0.99942 & 0.96713 & 0.73776 & 109,358,463 & 183,265 (94.00\%) \\
+Lookup Table (month, hour, holiday) & POST-HOC & 0.99988 & 0.99978 & 0.99942 & 0.99993 & 1.00000 & 109,347,895 & 193,834 (99.42\%) \\
+k-NN (k=11, scaled) & POST-HOC & 0.96107 & 0.92014 & 0.84488 & 0.97626 & 0.93927 & 109,394,698 & 157,409 (80.74\%) \\
+Random Forest (300 trees) & POST-HOC & 0.99988 & 0.99978 & 0.99942 & 0.99993 & 1.00000 & 109,347,895 & 193,834 (99.42\%) \\
+XGBoost & POST-HOC & 0.99965 & 0.99935 & 0.99942 & 0.99978 & 0.99884 & 109,348,161 & 193,396 (99.19\%) \\
+CatBoost & POST-HOC & 0.99942 & 0.99891 & 0.99942 & 0.99964 & 0.99767 & 109,347,037 & 194,350 (99.68\%) \\
+LSTM (24h seq, scaled) & POST-HOC & 0.99895 & 0.99787 & 0.99710 & 0.99942 & 0.99709 & 109,347,757 & 193,782 (99.39\%) \\
+LightGBM plain (no SOC) & POST-HOC & 0.99988 & 0.99978 & 0.99942 & 0.99993 & 1.00000 & 109,347,895 & 193,834 (99.42\%) \\
+LightGBM CW (no SOC) & POST-HOC & 0.96527 & 0.92295 & 0.99942 & 0.97874 & 0.79070 & 109,420,237 & 141,195 (72.42\%) \\
+LightGBM (plain) & Stage 7 (frozen, one-shot) & 0.99942 & 0.99891 & 0.99884 & 0.99964 & 0.99825 & 109,348,225 & 193,292 (99.14\%) \\
+LightGBM (cost-weighted) & Stage 7 (frozen, one-shot) & 0.99953 & 0.99913 & 0.99942 & 0.99971 & 0.99825 & 109,347,813 & 193,650 (99.32\%) \\
+\bottomrule
+\end{tabular}}
+\end{table*}

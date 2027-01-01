@@ -1,0 +1,2342 @@
+{
+  "stage1_7_unchanged_verified": true,
+  "phase5_unchanged_verified": true,
+  "runtime_sec": 448.0,
+  "one_step_tie_aware_limitation": "One-step tie-aware accuracy (TA@1) evaluates each hour's regret independently assuming optimal future recovery. It misses repeated consecutive errors inside flat-tariff blocks (where each individual missed DISCHARGE hour has <= \u00a51 regret, yet chaining them leaves energy stranded).",
+  "bootstrap_gt_100_explanation": "Not a calculation bug in the weekly sum formula \u2014 it is a resampling artifact of drawing independent ISO calendar weeks with replacement from a rolling 48h LP oracle. When a model's charging/discharging crosses a week boundary differently from the LP (or avoids an end-of-week charge whose payoff arrives next week), individual weeks have model_sav > lp_sav even when full-year model_sav <= lp_sav. Old Phase 5 CI values are preserved verbatim in phase6_bootstrap_audit_*.csv alongside 4-week block and full-LP-anchored CIs.",
+  "terminal_and_bootstrap_audit": {
+    "tou_1x": {
+      "scenario": "tou_1x",
+      "lp_raw_net_savings_no_credit_yen": 194967.75,
+      "lp_init_soc_pct": 30.0,
+      "lp_init_soc_debit_yen": 0.0,
+      "lp_terminal_soc_pct": 30.0,
+      "lp_terminal_credit_yen": 0.0,
+      "lp_adj_net_savings_with_credit_yen": 194967.75,
+      "term_valuation_price_yen_kwh": 17.0473,
+      "last_day_2018_04_24_night_price_mean": 15.18,
+      "last_day_2018_04_24_day_price_mean": 20.69,
+      "last_day_2018_04_24_min_price": 15.18,
+      "highest_capture_with_terminal_credit": {
+        "model": "Fair Domain Rule",
+        "soc_mode": "with_soc",
+        "adj_savings_yen": 194747.0,
+        "adj_capture_pct": 99.89,
+        "terminal_credit_yen": 2915.09
+      },
+      "highest_capture_without_terminal_credit": {
+        "model": "CatBoost",
+        "soc_mode": "with_soc",
+        "raw_savings_yen": 194349.72,
+        "raw_capture_pct": 99.68
+      },
+      "n_iso_weeks": 52,
+      "negative_lp_weeks": [],
+      "top_weeks_model_beats_lp": {
+        "lgbm_cw__with_soc": [
+          {
+            "iso_week": 201807,
+            "start": "2018-02-12",
+            "end": "2018-02-18",
+            "model_sav_yen": 6331.88,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 3497.47
+          },
+          {
+            "iso_week": 201752,
+            "start": "2017-12-25",
+            "end": "2017-12-31",
+            "model_sav_yen": 6331.88,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 3497.47
+          },
+          {
+            "iso_week": 201814,
+            "start": "2018-04-02",
+            "end": "2018-04-08",
+            "model_sav_yen": 6331.88,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 2930.58
+          },
+          {
+            "iso_week": 201802,
+            "start": "2018-01-08",
+            "end": "2018-01-14",
+            "model_sav_yen": 5765.0,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 2930.58
+          },
+          {
+            "iso_week": 201719,
+            "start": "2017-05-08",
+            "end": "2017-05-14",
+            "model_sav_yen": 5198.11,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 1796.82
+          }
+        ],
+        "lgbm_plain__with_soc": [
+          {
+            "iso_week": 201748,
+            "start": "2017-11-27",
+            "end": "2017-12-03",
+            "model_sav_yen": 6223.7,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 2822.4
+          },
+          {
+            "iso_week": 201747,
+            "start": "2017-11-20",
+            "end": "2017-11-26",
+            "model_sav_yen": 2942.6,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 108.18
+          },
+          {
+            "iso_week": 201740,
+            "start": "2017-10-02",
+            "end": "2017-10-08",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201801,
+            "start": "2018-01-01",
+            "end": "2018-01-07",
+            "model_sav_yen": 1700.65,
+            "lp_sav_yen": 1700.65,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201728,
+            "start": "2017-07-10",
+            "end": "2017-07-16",
+            "model_sav_yen": 5937.74,
+            "lp_sav_yen": 5937.74,
+            "diff_yen": 0.0
+          }
+        ],
+        "xgb__with_soc": [
+          {
+            "iso_week": 201748,
+            "start": "2017-11-27",
+            "end": "2017-12-03",
+            "model_sav_yen": 6223.7,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 2822.4
+          },
+          {
+            "iso_week": 201747,
+            "start": "2017-11-20",
+            "end": "2017-11-26",
+            "model_sav_yen": 2942.6,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 108.18
+          },
+          {
+            "iso_week": 201740,
+            "start": "2017-10-02",
+            "end": "2017-10-08",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201801,
+            "start": "2018-01-01",
+            "end": "2018-01-07",
+            "model_sav_yen": 1700.65,
+            "lp_sav_yen": 1700.65,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201728,
+            "start": "2017-07-10",
+            "end": "2017-07-16",
+            "model_sav_yen": 5937.74,
+            "lp_sav_yen": 5937.74,
+            "diff_yen": 0.0
+          }
+        ],
+        "cat__with_soc": [
+          {
+            "iso_week": 201740,
+            "start": "2017-10-02",
+            "end": "2017-10-08",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201801,
+            "start": "2018-01-01",
+            "end": "2018-01-07",
+            "model_sav_yen": 1700.65,
+            "lp_sav_yen": 1700.65,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201728,
+            "start": "2017-07-10",
+            "end": "2017-07-16",
+            "model_sav_yen": 5937.74,
+            "lp_sav_yen": 5937.74,
+            "diff_yen": 0.0
+          }
+        ],
+        "rf__with_soc": [
+          {
+            "iso_week": 201748,
+            "start": "2017-11-27",
+            "end": "2017-12-03",
+            "model_sav_yen": 6223.7,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 2822.4
+          },
+          {
+            "iso_week": 201740,
+            "start": "2017-10-02",
+            "end": "2017-10-08",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201801,
+            "start": "2018-01-01",
+            "end": "2018-01-07",
+            "model_sav_yen": 1700.65,
+            "lp_sav_yen": 1700.65,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201728,
+            "start": "2017-07-10",
+            "end": "2017-07-16",
+            "model_sav_yen": 5937.74,
+            "lp_sav_yen": 5937.74,
+            "diff_yen": 0.0
+          }
+        ],
+        "rule__with_soc": [
+          {
+            "iso_week": 201747,
+            "start": "2017-11-20",
+            "end": "2017-11-26",
+            "model_sav_yen": 3509.48,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 675.07
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 3958.49,
+            "lp_sav_yen": 3958.49,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201724,
+            "start": "2017-06-12",
+            "end": "2017-06-18",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201751,
+            "start": "2017-12-18",
+            "end": "2017-12-24",
+            "model_sav_yen": 2834.41,
+            "lp_sav_yen": 2834.41,
+            "diff_yen": 0.0
+          },
+          {
+            "iso_week": 201816,
+            "start": "2018-04-16",
+            "end": "2018-04-22",
+            "model_sav_yen": 3401.3,
+            "lp_sav_yen": 3401.3,
+            "diff_yen": 0.0
+          }
+        ]
+      },
+      "bootstrap_audit": [
+        {
+          "scenario": "tou_1x",
+          "key": "lgbm_cw__with_soc",
+          "full_year_raw_cap_pct": 69.86,
+          "full_year_adj_cap_pct": 69.86,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 7,
+          "weeks_model_loses_lp_gt1yen": 26,
+          "max_week_gain_over_lp_yen": 3497.47,
+          "min_week_gain_over_lp_yen": -6331.88,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 51.2,
+          "p5_old_cap_ci95_hi": 87.11,
+          "replay_1w_cap_ci95_lo": 51.2,
+          "replay_1w_cap_ci95_hi": 87.11,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 48.0,
+          "block_4w_cap_ci95_hi": 86.76,
+          "oracle_diff_ci95_lo_yen": -91631.4,
+          "oracle_diff_ci95_hi_yen": -25050.25,
+          "full_lp_anchored_cap_ci95_lo": 53.0,
+          "full_lp_anchored_cap_ci95_hi": 87.15,
+          "full_year_diff_yen": -58762.35
+        },
+        {
+          "scenario": "tou_1x",
+          "key": "lgbm_plain__with_soc",
+          "full_year_raw_cap_pct": 99.32,
+          "full_year_adj_cap_pct": 99.32,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 2,
+          "weeks_model_loses_lp_gt1yen": 2,
+          "max_week_gain_over_lp_yen": 2822.4,
+          "min_week_gain_over_lp_yen": -4064.35,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 93.64,
+          "p5_old_cap_ci95_hi": 104.1,
+          "replay_1w_cap_ci95_lo": 93.64,
+          "replay_1w_cap_ci95_hi": 104.1,
+          "frac_boot_1w_gt_100pct": 0.3805,
+          "block_4w_cap_ci95_lo": 95.23,
+          "block_4w_cap_ci95_hi": 102.86,
+          "oracle_diff_ci95_lo_yen": -12275.87,
+          "oracle_diff_ci95_hi_yen": 8276.19,
+          "full_lp_anchored_cap_ci95_lo": 93.7,
+          "full_lp_anchored_cap_ci95_hi": 104.24,
+          "full_year_diff_yen": -1324.78
+        },
+        {
+          "scenario": "tou_1x",
+          "key": "xgb__with_soc",
+          "full_year_raw_cap_pct": 99.42,
+          "full_year_adj_cap_pct": 99.42,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 2,
+          "weeks_model_loses_lp_gt1yen": 1,
+          "max_week_gain_over_lp_yen": 2822.4,
+          "min_week_gain_over_lp_yen": -4064.35,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 93.68,
+          "p5_old_cap_ci95_hi": 104.22,
+          "replay_1w_cap_ci95_lo": 93.68,
+          "replay_1w_cap_ci95_hi": 104.22,
+          "frac_boot_1w_gt_100pct": 0.421,
+          "block_4w_cap_ci95_lo": 95.33,
+          "block_4w_cap_ci95_hi": 102.95,
+          "oracle_diff_ci95_lo_yen": -12084.86,
+          "oracle_diff_ci95_hi_yen": 8467.2,
+          "full_lp_anchored_cap_ci95_lo": 93.8,
+          "full_lp_anchored_cap_ci95_hi": 104.34,
+          "full_year_diff_yen": -1133.77
+        },
+        {
+          "scenario": "tou_1x",
+          "key": "cat__with_soc",
+          "full_year_raw_cap_pct": 99.68,
+          "full_year_adj_cap_pct": 99.68,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 0,
+          "weeks_model_loses_lp_gt1yen": 2,
+          "max_week_gain_over_lp_yen": 0.0,
+          "min_week_gain_over_lp_yen": -508.62,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 99.07,
+          "p5_old_cap_ci95_hi": 100.0,
+          "replay_1w_cap_ci95_lo": 99.07,
+          "replay_1w_cap_ci95_hi": 100.0,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 98.99,
+          "block_4w_cap_ci95_hi": 100.0,
+          "oracle_diff_ci95_lo_yen": -1744.68,
+          "oracle_diff_ci95_hi_yen": -0.0,
+          "full_lp_anchored_cap_ci95_lo": 99.11,
+          "full_lp_anchored_cap_ci95_hi": 100.0,
+          "full_year_diff_yen": -618.03
+        },
+        {
+          "scenario": "tou_1x",
+          "key": "rf__with_soc",
+          "full_year_raw_cap_pct": 99.42,
+          "full_year_adj_cap_pct": 99.42,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 1,
+          "weeks_model_loses_lp_gt1yen": 2,
+          "max_week_gain_over_lp_yen": 2822.4,
+          "min_week_gain_over_lp_yen": -3389.28,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 94.45,
+          "p5_old_cap_ci95_hi": 103.88,
+          "replay_1w_cap_ci95_lo": 94.45,
+          "replay_1w_cap_ci95_hi": 103.88,
+          "frac_boot_1w_gt_100pct": 0.3375,
+          "block_4w_cap_ci95_lo": 95.71,
+          "block_4w_cap_ci95_hi": 102.59,
+          "oracle_diff_ci95_lo_yen": -10734.73,
+          "oracle_diff_ci95_hi_yen": 7333.43,
+          "full_lp_anchored_cap_ci95_lo": 94.49,
+          "full_lp_anchored_cap_ci95_hi": 103.76,
+          "full_year_diff_yen": -1133.77
+        },
+        {
+          "scenario": "tou_1x",
+          "key": "rule__with_soc",
+          "full_year_raw_cap_pct": 98.39,
+          "full_year_adj_cap_pct": 99.89,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 1,
+          "weeks_model_loses_lp_gt1yen": 2,
+          "max_week_gain_over_lp_yen": 675.07,
+          "min_week_gain_over_lp_yen": -2822.4,
+          "min_boot_lp_sum_yen": 166278.36,
+          "p5_old_cap_ci95_lo": 94.65,
+          "p5_old_cap_ci95_hi": 100.68,
+          "replay_1w_cap_ci95_lo": 94.65,
+          "replay_1w_cap_ci95_hi": 100.68,
+          "frac_boot_1w_gt_100pct": 0.1255,
+          "block_4w_cap_ci95_lo": 94.77,
+          "block_4w_cap_ci95_hi": 100.31,
+          "oracle_diff_ci95_lo_yen": -9769.14,
+          "oracle_diff_ci95_hi_yen": 1350.13,
+          "full_lp_anchored_cap_ci95_lo": 94.99,
+          "full_lp_anchored_cap_ci95_hi": 100.69,
+          "full_year_diff_yen": -3135.84
+        }
+      ]
+    },
+    "spot_1x": {
+      "scenario": "spot_1x",
+      "lp_raw_net_savings_no_credit_yen": 420845.78,
+      "lp_init_soc_pct": 30.0,
+      "lp_init_soc_debit_yen": 0.0,
+      "lp_terminal_soc_pct": 30.0,
+      "lp_terminal_credit_yen": 0.0,
+      "lp_adj_net_savings_with_credit_yen": 420845.78,
+      "term_valuation_price_yen_kwh": 9.5577,
+      "last_day_2018_04_24_night_price_mean": 8.0383,
+      "last_day_2018_04_24_day_price_mean": 10.8808,
+      "last_day_2018_04_24_min_price": 7.33,
+      "highest_capture_with_terminal_credit": {
+        "model": "LightGBM (cost-weighted)",
+        "soc_mode": "with_soc",
+        "adj_savings_yen": 378085.0,
+        "adj_capture_pct": 89.84,
+        "terminal_credit_yen": 126.06
+      },
+      "highest_capture_without_terminal_credit": {
+        "model": "LightGBM (cost-weighted)",
+        "soc_mode": "with_soc",
+        "raw_savings_yen": 377958.94,
+        "raw_capture_pct": 89.81
+      },
+      "n_iso_weeks": 52,
+      "negative_lp_weeks": [],
+      "top_weeks_model_beats_lp": {
+        "lgbm_cw__with_soc": [
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 3347.85,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 1573.91
+          },
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1935.9,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 1496.58
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 10378.89,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 1212.95
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1801.62,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 854.33
+          },
+          {
+            "iso_week": 201722,
+            "start": "2017-05-29",
+            "end": "2017-06-04",
+            "model_sav_yen": 3464.48,
+            "lp_sav_yen": 2646.83,
+            "diff_yen": 817.65
+          }
+        ],
+        "lgbm_plain__with_soc": [
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 3347.85,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 1573.91
+          },
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1935.9,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 1496.58
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 10378.89,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 1212.95
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1801.62,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 854.33
+          },
+          {
+            "iso_week": 201722,
+            "start": "2017-05-29",
+            "end": "2017-06-04",
+            "model_sav_yen": 3483.62,
+            "lp_sav_yen": 2646.83,
+            "diff_yen": 836.79
+          }
+        ],
+        "xgb__with_soc": [
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 3347.85,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 1573.91
+          },
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1935.9,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 1496.58
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 10378.89,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 1212.95
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1801.62,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 854.33
+          },
+          {
+            "iso_week": 201722,
+            "start": "2017-05-29",
+            "end": "2017-06-04",
+            "model_sav_yen": 3468.75,
+            "lp_sav_yen": 2646.83,
+            "diff_yen": 821.92
+          }
+        ],
+        "cat__with_soc": [
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 3344.01,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 1570.08
+          },
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1935.9,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 1496.58
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 10378.89,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 1212.95
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1801.62,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 854.33
+          },
+          {
+            "iso_week": 201722,
+            "start": "2017-05-29",
+            "end": "2017-06-04",
+            "model_sav_yen": 3448.15,
+            "lp_sav_yen": 2646.83,
+            "diff_yen": 801.31
+          }
+        ],
+        "rf__with_soc": [
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 3344.01,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 1570.08
+          },
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1923.63,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 1484.31
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 10171.58,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 1005.64
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1801.62,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 854.33
+          },
+          {
+            "iso_week": 201722,
+            "start": "2017-05-29",
+            "end": "2017-06-04",
+            "model_sav_yen": 3448.15,
+            "lp_sav_yen": 2646.83,
+            "diff_yen": 801.31
+          }
+        ],
+        "rule__with_soc": [
+          {
+            "iso_week": 201743,
+            "start": "2017-10-23",
+            "end": "2017-10-29",
+            "model_sav_yen": 1247.56,
+            "lp_sav_yen": 439.32,
+            "diff_yen": 808.24
+          },
+          {
+            "iso_week": 201736,
+            "start": "2017-09-04",
+            "end": "2017-09-10",
+            "model_sav_yen": 2489.78,
+            "lp_sav_yen": 1773.93,
+            "diff_yen": 715.85
+          },
+          {
+            "iso_week": 201738,
+            "start": "2017-09-18",
+            "end": "2017-09-24",
+            "model_sav_yen": 1575.59,
+            "lp_sav_yen": 947.29,
+            "diff_yen": 628.31
+          },
+          {
+            "iso_week": 201741,
+            "start": "2017-10-09",
+            "end": "2017-10-15",
+            "model_sav_yen": 9745.56,
+            "lp_sav_yen": 9165.94,
+            "diff_yen": 579.62
+          },
+          {
+            "iso_week": 201739,
+            "start": "2017-09-25",
+            "end": "2017-10-01",
+            "model_sav_yen": 2227.55,
+            "lp_sav_yen": 2093.23,
+            "diff_yen": 134.32
+          }
+        ]
+      },
+      "bootstrap_audit": [
+        {
+          "scenario": "spot_1x",
+          "key": "lgbm_cw__with_soc",
+          "full_year_raw_cap_pct": 89.81,
+          "full_year_adj_cap_pct": 89.84,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 13,
+          "weeks_model_loses_lp_gt1yen": 39,
+          "max_week_gain_over_lp_yen": 1573.91,
+          "min_week_gain_over_lp_yen": -8926.77,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 86.35,
+          "p5_old_cap_ci95_hi": 94.01,
+          "replay_1w_cap_ci95_lo": 86.35,
+          "replay_1w_cap_ci95_hi": 94.01,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 86.78,
+          "block_4w_cap_ci95_hi": 93.1,
+          "oracle_diff_ci95_lo_yen": -69357.02,
+          "oracle_diff_ci95_hi_yen": -20748.07,
+          "full_lp_anchored_cap_ci95_lo": 83.52,
+          "full_lp_anchored_cap_ci95_hi": 95.07,
+          "full_year_diff_yen": -42886.84
+        },
+        {
+          "scenario": "spot_1x",
+          "key": "lgbm_plain__with_soc",
+          "full_year_raw_cap_pct": 89.45,
+          "full_year_adj_cap_pct": 89.48,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 14,
+          "weeks_model_loses_lp_gt1yen": 38,
+          "max_week_gain_over_lp_yen": 1573.91,
+          "min_week_gain_over_lp_yen": -9019.99,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 86.05,
+          "p5_old_cap_ci95_hi": 93.58,
+          "replay_1w_cap_ci95_lo": 86.05,
+          "replay_1w_cap_ci95_hi": 93.58,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 86.77,
+          "block_4w_cap_ci95_hi": 92.34,
+          "oracle_diff_ci95_lo_yen": -71078.1,
+          "oracle_diff_ci95_hi_yen": -22244.89,
+          "full_lp_anchored_cap_ci95_lo": 83.11,
+          "full_lp_anchored_cap_ci95_hi": 94.71,
+          "full_year_diff_yen": -44388.86
+        },
+        {
+          "scenario": "spot_1x",
+          "key": "xgb__with_soc",
+          "full_year_raw_cap_pct": 89.23,
+          "full_year_adj_cap_pct": 89.26,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 13,
+          "weeks_model_loses_lp_gt1yen": 39,
+          "max_week_gain_over_lp_yen": 1573.91,
+          "min_week_gain_over_lp_yen": -8883.24,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 85.74,
+          "p5_old_cap_ci95_hi": 93.35,
+          "replay_1w_cap_ci95_lo": 85.74,
+          "replay_1w_cap_ci95_hi": 93.35,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 86.67,
+          "block_4w_cap_ci95_hi": 92.13,
+          "oracle_diff_ci95_lo_yen": -71297.61,
+          "oracle_diff_ci95_hi_yen": -22596.1,
+          "full_lp_anchored_cap_ci95_lo": 83.06,
+          "full_lp_anchored_cap_ci95_hi": 94.63,
+          "full_year_diff_yen": -45344.44
+        },
+        {
+          "scenario": "spot_1x",
+          "key": "cat__with_soc",
+          "full_year_raw_cap_pct": 84.1,
+          "full_year_adj_cap_pct": 84.13,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 13,
+          "weeks_model_loses_lp_gt1yen": 39,
+          "max_week_gain_over_lp_yen": 1570.08,
+          "min_week_gain_over_lp_yen": -16316.35,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 78.64,
+          "p5_old_cap_ci95_hi": 90.11,
+          "replay_1w_cap_ci95_lo": 78.64,
+          "replay_1w_cap_ci95_hi": 90.11,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 77.71,
+          "block_4w_cap_ci95_hi": 91.12,
+          "oracle_diff_ci95_lo_yen": -111717.02,
+          "oracle_diff_ci95_hi_yen": -32867.84,
+          "full_lp_anchored_cap_ci95_lo": 73.45,
+          "full_lp_anchored_cap_ci95_hi": 92.19,
+          "full_year_diff_yen": -66922.61
+        },
+        {
+          "scenario": "spot_1x",
+          "key": "rf__with_soc",
+          "full_year_raw_cap_pct": 82.94,
+          "full_year_adj_cap_pct": 82.97,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 11,
+          "weeks_model_loses_lp_gt1yen": 41,
+          "max_week_gain_over_lp_yen": 1570.08,
+          "min_week_gain_over_lp_yen": -22126.05,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 75.39,
+          "p5_old_cap_ci95_hi": 89.97,
+          "replay_1w_cap_ci95_lo": 75.39,
+          "replay_1w_cap_ci95_hi": 89.97,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 75.54,
+          "block_4w_cap_ci95_hi": 91.2,
+          "oracle_diff_ci95_lo_yen": -127301.1,
+          "oracle_diff_ci95_hi_yen": -33276.4,
+          "full_lp_anchored_cap_ci95_lo": 69.75,
+          "full_lp_anchored_cap_ci95_hi": 92.09,
+          "full_year_diff_yen": -71791.01
+        },
+        {
+          "scenario": "spot_1x",
+          "key": "rule__with_soc",
+          "full_year_raw_cap_pct": 66.59,
+          "full_year_adj_cap_pct": 66.62,
+          "n_iso_weeks": 52,
+          "weeks_model_beats_lp_gt1yen": 5,
+          "weeks_model_loses_lp_gt1yen": 47,
+          "max_week_gain_over_lp_yen": 808.24,
+          "min_week_gain_over_lp_yen": -26906.96,
+          "min_boot_lp_sum_yen": 252658.92,
+          "p5_old_cap_ci95_lo": 59.37,
+          "p5_old_cap_ci95_hi": 73.96,
+          "replay_1w_cap_ci95_lo": 59.37,
+          "replay_1w_cap_ci95_hi": 73.96,
+          "frac_boot_1w_gt_100pct": 0.0,
+          "block_4w_cap_ci95_lo": 57.35,
+          "block_4w_cap_ci95_hi": 77.52,
+          "oracle_diff_ci95_lo_yen": -213373.18,
+          "oracle_diff_ci95_hi_yen": -87264.38,
+          "full_lp_anchored_cap_ci95_lo": 49.3,
+          "full_lp_anchored_cap_ci95_hi": 79.26,
+          "full_year_diff_yen": -140598.63
+        }
+      ]
+    }
+  },
+  "shap_top10": {
+    "tou_1x": {
+      "lgbm_cw": [
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 1.8321672809225154,
+          "mean_abs_shap_charge": 2.942575094288233,
+          "mean_abs_shap_hold": 2.547978922004195,
+          "mean_abs_shap_discharge": 0.005947826475117506
+        },
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 0.7829290825407278,
+          "mean_abs_shap_charge": 0.021343886387928203,
+          "mean_abs_shap_hold": 2.107996240308082,
+          "mean_abs_shap_discharge": 0.21944712092617327
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.7696892981399953,
+          "mean_abs_shap_charge": 1.1392979153214509,
+          "mean_abs_shap_hold": 1.1540960077321143,
+          "mean_abs_shap_discharge": 0.01567397136642061
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.6270850627946353,
+          "mean_abs_shap_charge": 2.5158386045733247e-07,
+          "mean_abs_shap_hold": 0.07274058092765677,
+          "mean_abs_shap_discharge": 1.8085143558723884
+        },
+        {
+          "feature": "price_minus_day_mean",
+          "mean_abs_shap_overall": 0.5679186188156021,
+          "mean_abs_shap_charge": 1.160368490103979,
+          "mean_abs_shap_hold": 0.4857589884734068,
+          "mean_abs_shap_discharge": 0.05762837786942073
+        },
+        {
+          "feature": "hour_sin",
+          "mean_abs_shap_overall": 0.2908960695976033,
+          "mean_abs_shap_charge": 0.3395804851712019,
+          "mean_abs_shap_hold": 0.5297732559045774,
+          "mean_abs_shap_discharge": 0.003334467717030562
+        },
+        {
+          "feature": "price_minus_day_min",
+          "mean_abs_shap_overall": 0.266323810402663,
+          "mean_abs_shap_charge": 0.0,
+          "mean_abs_shap_hold": 0.009465483830356725,
+          "mean_abs_shap_discharge": 0.7895059473776322
+        },
+        {
+          "feature": "hrs_to_rem_day_max",
+          "mean_abs_shap_overall": 0.22592183474904096,
+          "mean_abs_shap_charge": 0.21238806500380397,
+          "mean_abs_shap_hold": 0.46345887568749394,
+          "mean_abs_shap_discharge": 0.0019185635558250215
+        },
+        {
+          "feature": "hour_cos",
+          "mean_abs_shap_overall": 0.18397527941956746,
+          "mean_abs_shap_charge": 0.2537566650951264,
+          "mean_abs_shap_hold": 0.23208520892963092,
+          "mean_abs_shap_discharge": 0.066083964233945
+        },
+        {
+          "feature": "price_roll_mean_168h",
+          "mean_abs_shap_overall": 0.15955378047202748,
+          "mean_abs_shap_charge": 0.023021265232684156,
+          "mean_abs_shap_hold": 0.024484602569843375,
+          "mean_abs_shap_discharge": 0.43115547361355494
+        }
+      ],
+      "lgbm_plain": [
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 0.6719877922536225,
+          "mean_abs_shap_charge": 0.030235367755037032,
+          "mean_abs_shap_hold": 1.3597383614315783,
+          "mean_abs_shap_discharge": 0.6259896475742521
+        },
+        {
+          "feature": "hour_sin",
+          "mean_abs_shap_overall": 0.5498680774744134,
+          "mean_abs_shap_charge": 1.1420238543059302,
+          "mean_abs_shap_hold": 0.49499863367660724,
+          "mean_abs_shap_discharge": 0.012581744440702555
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.2009314423405241,
+          "mean_abs_shap_charge": 0.002117905277610209,
+          "mean_abs_shap_hold": 5.9947090466605285e-06,
+          "mean_abs_shap_discharge": 0.6006704270349155
+        },
+        {
+          "feature": "price_yen_kwh",
+          "mean_abs_shap_overall": 0.14606023130683046,
+          "mean_abs_shap_charge": 0.001068366534594973,
+          "mean_abs_shap_hold": 0.3267527468298344,
+          "mean_abs_shap_discharge": 0.11035958055606207
+        },
+        {
+          "feature": "price_rel_in_day",
+          "mean_abs_shap_overall": 0.13871391943390488,
+          "mean_abs_shap_charge": 0.0011778521801060764,
+          "mean_abs_shap_hold": 0.07318051422661839,
+          "mean_abs_shap_discharge": 0.34178339189499013
+        },
+        {
+          "feature": "is_low_price_day",
+          "mean_abs_shap_overall": 0.13422702707717968,
+          "mean_abs_shap_charge": 0.21825323430581497,
+          "mean_abs_shap_hold": 0.18335890988602016,
+          "mean_abs_shap_discharge": 0.0010689370397038804
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.12313165868835613,
+          "mean_abs_shap_charge": 0.12307757039164038,
+          "mean_abs_shap_hold": 0.22328005657790803,
+          "mean_abs_shap_discharge": 0.02303734909551999
+        },
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 0.07252853105474472,
+          "mean_abs_shap_charge": 0.11740126290162925,
+          "mean_abs_shap_hold": 0.08733124565690015,
+          "mean_abs_shap_discharge": 0.01285308460570474
+        },
+        {
+          "feature": "price_minus_day_min",
+          "mean_abs_shap_overall": 0.039136441481126216,
+          "mean_abs_shap_charge": 0.0006924886065638882,
+          "mean_abs_shap_hold": 0.038838523604073735,
+          "mean_abs_shap_discharge": 0.07787831223274103
+        },
+        {
+          "feature": "hrs_to_rem_day_max",
+          "mean_abs_shap_overall": 0.0271255833653764,
+          "mean_abs_shap_charge": 0.07554758716452475,
+          "mean_abs_shap_hold": 0.0015889241482301478,
+          "mean_abs_shap_discharge": 0.004240238783374307
+        }
+      ],
+      "xgb": [
+        {
+          "feature": "hour_sin",
+          "mean_abs_shap_overall": 1.5988234473423937,
+          "mean_abs_shap_charge": 3.657485571427223,
+          "mean_abs_shap_hold": 1.0724028829742702,
+          "mean_abs_shap_discharge": 0.06658188762568754
+        },
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 1.4782467265055452,
+          "mean_abs_shap_charge": 0.23326438714192185,
+          "mean_abs_shap_hold": 2.3586786153971593,
+          "mean_abs_shap_discharge": 1.8427971769775544
+        },
+        {
+          "feature": "price_rel_in_day",
+          "mean_abs_shap_overall": 0.7132810392593582,
+          "mean_abs_shap_charge": 0.14426224184741368,
+          "mean_abs_shap_hold": 0.1159503924729854,
+          "mean_abs_shap_discharge": 1.8796304834576754
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.5397560890807417,
+          "mean_abs_shap_charge": 0.0,
+          "mean_abs_shap_hold": 0.0,
+          "mean_abs_shap_discharge": 1.619268267242225
+        },
+        {
+          "feature": "price_minus_day_mean",
+          "mean_abs_shap_overall": 0.49389517966033925,
+          "mean_abs_shap_charge": 0.8862842901672795,
+          "mean_abs_shap_hold": 0.5915318741908162,
+          "mean_abs_shap_discharge": 0.0038693746229219042
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.471223827965902,
+          "mean_abs_shap_charge": 0.2473131203752593,
+          "mean_abs_shap_hold": 0.8596750667713808,
+          "mean_abs_shap_discharge": 0.306683296751066
+        },
+        {
+          "feature": "hour_cos",
+          "mean_abs_shap_overall": 0.29452209014734276,
+          "mean_abs_shap_charge": 0.08488631847255922,
+          "mean_abs_shap_hold": 0.7517927319536503,
+          "mean_abs_shap_discharge": 0.046887220015818805
+        },
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 0.2799244341081942,
+          "mean_abs_shap_charge": 0.6577104300191075,
+          "mean_abs_shap_hold": 0.17095017405986648,
+          "mean_abs_shap_discharge": 0.011112698245608578
+        },
+        {
+          "feature": "price_yen_kwh",
+          "mean_abs_shap_overall": 0.22979612919562023,
+          "mean_abs_shap_charge": 0.30055314722907295,
+          "mean_abs_shap_hold": 0.22363582033520707,
+          "mean_abs_shap_discharge": 0.16519942002258067
+        },
+        {
+          "feature": "day_price_rank_pct",
+          "mean_abs_shap_overall": 0.21855620901030146,
+          "mean_abs_shap_charge": 0.08029150091337435,
+          "mean_abs_shap_hold": 0.035787423885490374,
+          "mean_abs_shap_discharge": 0.5395897022320396
+        }
+      ]
+    },
+    "spot_1x": {
+      "lgbm_cw": [
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 2.5059280282816254,
+          "mean_abs_shap_charge": 3.509127319771688,
+          "mean_abs_shap_hold": 0.932744003418388,
+          "mean_abs_shap_discharge": 3.0759127616547994
+        },
+        {
+          "feature": "day_price_rank_pct",
+          "mean_abs_shap_overall": 2.4209888281892744,
+          "mean_abs_shap_charge": 1.9759785226668958,
+          "mean_abs_shap_hold": 2.4533029180082653,
+          "mean_abs_shap_discharge": 2.833685043892663
+        },
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 1.4099640442151726,
+          "mean_abs_shap_charge": 2.621485894717568,
+          "mean_abs_shap_hold": 0.5316344273452412,
+          "mean_abs_shap_discharge": 1.0767718105827087
+        },
+        {
+          "feature": "price_minus_day_min",
+          "mean_abs_shap_overall": 0.6101614435252652,
+          "mean_abs_shap_charge": 0.39161713289067307,
+          "mean_abs_shap_hold": 0.19980745066047007,
+          "mean_abs_shap_discharge": 1.2390597470246525
+        },
+        {
+          "feature": "price_minus_day_mean",
+          "mean_abs_shap_overall": 0.5916308881736255,
+          "mean_abs_shap_charge": 0.632944374055895,
+          "mean_abs_shap_hold": 0.28473969989541154,
+          "mean_abs_shap_discharge": 0.8572085905695701
+        },
+        {
+          "feature": "now_minus_rem_day_min",
+          "mean_abs_shap_overall": 0.5811234627875828,
+          "mean_abs_shap_charge": 0.7382706523321906,
+          "mean_abs_shap_hold": 0.17304211544868303,
+          "mean_abs_shap_discharge": 0.8320576205818747
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.35448074046275774,
+          "mean_abs_shap_charge": 0.3981735128115035,
+          "mean_abs_shap_hold": 0.49687971854511215,
+          "mean_abs_shap_discharge": 0.16838899003165775
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.3502890746713477,
+          "mean_abs_shap_charge": 0.4401043099323526,
+          "mean_abs_shap_hold": 0.09806144946744465,
+          "mean_abs_shap_discharge": 0.5127014646142459
+        },
+        {
+          "feature": "hrs_to_rem_day_max",
+          "mean_abs_shap_overall": 0.267953375510053,
+          "mean_abs_shap_charge": 0.28244328551065667,
+          "mean_abs_shap_hold": 0.10093238738931107,
+          "mean_abs_shap_discharge": 0.4204844536301913
+        },
+        {
+          "feature": "hour_cos",
+          "mean_abs_shap_overall": 0.20445107585523617,
+          "mean_abs_shap_charge": 0.2816410373041864,
+          "mean_abs_shap_hold": 0.22044595990904903,
+          "mean_abs_shap_discharge": 0.11126623035247322
+        }
+      ],
+      "lgbm_plain": [
+        {
+          "feature": "day_price_rank_pct",
+          "mean_abs_shap_overall": 1.3464894208311253,
+          "mean_abs_shap_charge": 1.1435485164463641,
+          "mean_abs_shap_hold": 1.4433445689750564,
+          "mean_abs_shap_discharge": 1.4525751770719548
+        },
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 1.2625939408109523,
+          "mean_abs_shap_charge": 1.7457790759929788,
+          "mean_abs_shap_hold": 0.46895174989168653,
+          "mean_abs_shap_discharge": 1.5730509965481911
+        },
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 0.6299933482459074,
+          "mean_abs_shap_charge": 1.1864762931037043,
+          "mean_abs_shap_hold": 0.21378901032558198,
+          "mean_abs_shap_discharge": 0.4897147413084356
+        },
+        {
+          "feature": "price_minus_day_min",
+          "mean_abs_shap_overall": 0.566143389338894,
+          "mean_abs_shap_charge": 0.13272184832191555,
+          "mean_abs_shap_hold": 0.0964659036578368,
+          "mean_abs_shap_discharge": 1.4692424160369295
+        },
+        {
+          "feature": "price_minus_day_mean",
+          "mean_abs_shap_overall": 0.26627666955125145,
+          "mean_abs_shap_charge": 0.40814160352560575,
+          "mean_abs_shap_hold": 0.06815027343375263,
+          "mean_abs_shap_discharge": 0.322538131694396
+        },
+        {
+          "feature": "now_minus_rem_day_min",
+          "mean_abs_shap_overall": 0.2497394830003842,
+          "mean_abs_shap_charge": 0.19356249847036477,
+          "mean_abs_shap_hold": 0.1410309762665068,
+          "mean_abs_shap_discharge": 0.414624974264281
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.17658728911887822,
+          "mean_abs_shap_charge": 0.20069767397048266,
+          "mean_abs_shap_hold": 0.2869516489444502,
+          "mean_abs_shap_discharge": 0.04211254444170186
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.14057350652144407,
+          "mean_abs_shap_charge": 0.14645450804556082,
+          "mean_abs_shap_hold": 0.07300245692779468,
+          "mean_abs_shap_discharge": 0.20226355459097675
+        },
+        {
+          "feature": "price_rel_in_day",
+          "mean_abs_shap_overall": 0.1266017077055721,
+          "mean_abs_shap_charge": 0.24603073841272835,
+          "mean_abs_shap_hold": 0.06673916084859204,
+          "mean_abs_shap_discharge": 0.06703522385539593
+        },
+        {
+          "feature": "hrs_to_rem_day_max",
+          "mean_abs_shap_overall": 0.1172434846524711,
+          "mean_abs_shap_charge": 0.13033401433191166,
+          "mean_abs_shap_hold": 0.049380167835082346,
+          "mean_abs_shap_discharge": 0.1720162717904193
+        }
+      ],
+      "xgb": [
+        {
+          "feature": "day_price_rank_pct",
+          "mean_abs_shap_overall": 1.7371188906755186,
+          "mean_abs_shap_charge": 1.9090392844131139,
+          "mean_abs_shap_hold": 1.2326946916861898,
+          "mean_abs_shap_discharge": 2.069622695927252
+        },
+        {
+          "feature": "soc_start_pct",
+          "mean_abs_shap_overall": 1.2450651966557194,
+          "mean_abs_shap_charge": 1.465045296867332,
+          "mean_abs_shap_hold": 0.5853211248102903,
+          "mean_abs_shap_discharge": 1.684829168289536
+        },
+        {
+          "feature": "rem_day_max_minus_now",
+          "mean_abs_shap_overall": 0.6799075278728658,
+          "mean_abs_shap_charge": 1.250964539167569,
+          "mean_abs_shap_hold": 0.2633071223272686,
+          "mean_abs_shap_discharge": 0.52545092212376
+        },
+        {
+          "feature": "price_minus_day_min",
+          "mean_abs_shap_overall": 0.49706086491266516,
+          "mean_abs_shap_charge": 0.051834505655735996,
+          "mean_abs_shap_hold": 0.11369272080648066,
+          "mean_abs_shap_discharge": 1.3256553682757788
+        },
+        {
+          "feature": "price_minus_day_mean",
+          "mean_abs_shap_overall": 0.472663484690484,
+          "mean_abs_shap_charge": 0.4491091174382313,
+          "mean_abs_shap_hold": 0.1832536508225382,
+          "mean_abs_shap_discharge": 0.7856276858106824
+        },
+        {
+          "feature": "now_minus_rem_day_min",
+          "mean_abs_shap_overall": 0.41442663982247535,
+          "mean_abs_shap_charge": 0.42581392753055747,
+          "mean_abs_shap_hold": 0.14290566580459754,
+          "mean_abs_shap_discharge": 0.6745603261322711
+        },
+        {
+          "feature": "hrs_to_rem_day_min",
+          "mean_abs_shap_overall": 0.22586051997016576,
+          "mean_abs_shap_charge": 0.31119451660798303,
+          "mean_abs_shap_hold": 0.04891910611775546,
+          "mean_abs_shap_discharge": 0.31746793718475874
+        },
+        {
+          "feature": "hour",
+          "mean_abs_shap_overall": 0.20037791680448402,
+          "mean_abs_shap_charge": 0.3423675364737088,
+          "mean_abs_shap_hold": 0.1948528988227899,
+          "mean_abs_shap_discharge": 0.0639133151169534
+        },
+        {
+          "feature": "price_rel_in_day",
+          "mean_abs_shap_overall": 0.1528818988754592,
+          "mean_abs_shap_charge": 0.28443806957254747,
+          "mean_abs_shap_hold": 0.06102811258449667,
+          "mean_abs_shap_discharge": 0.11317951446933341
+        },
+        {
+          "feature": "hrs_to_rem_day_max",
+          "mean_abs_shap_overall": 0.15192983162813598,
+          "mean_abs_shap_charge": 0.15318413918842247,
+          "mean_abs_shap_hold": 0.03559499061193068,
+          "mean_abs_shap_discharge": 0.2670103650840548
+        }
+      ]
+    }
+  },
+  "repeated_error_streaks": {
+    "tou_1x": {
+      "lgbm_cw": {
+        "exact_label_errors": {
+          "total_error_hours": 307,
+          "num_streaks_ge2": 103,
+          "hours_in_streaks_ge2": 306,
+          "num_streaks_ge4": 0,
+          "max_streak_h": 3,
+          "mean_streak_ge2_h": 2.97,
+          "top_streaks": [
+            {
+              "start": "2017-05-06 08:00:00",
+              "end": "2017-05-06 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-08 08:00:00",
+              "end": "2017-05-08 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-09 08:00:00",
+              "end": "2017-05-09 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-10 08:00:00",
+              "end": "2017-05-10 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-15 08:00:00",
+              "end": "2017-05-15 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-22 08:00:00",
+              "end": "2017-05-22 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-23 08:00:00",
+              "end": "2017-05-23 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-29 08:00:00",
+              "end": "2017-05-29 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-31 08:00:00",
+              "end": "2017-05-31 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-06-01 08:00:00",
+              "end": "2017-06-01 10:00:00",
+              "length_h": 3,
+              "dominant_true": "DISCHARGE",
+              "dominant_pred": "HOLD"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 1,
+          "num_streaks_ge2": 0,
+          "max_streak_h": 0
+        },
+        "missed_repeated_hours_hidden_by_ta1": 306
+      },
+      "lgbm_plain": {
+        "exact_label_errors": {
+          "total_error_hours": 4,
+          "num_streaks_ge2": 1,
+          "hours_in_streaks_ge2": 2,
+          "num_streaks_ge4": 0,
+          "max_streak_h": 2,
+          "mean_streak_ge2_h": 2.0,
+          "top_streaks": [
+            {
+              "start": "2017-09-26 06:00:00",
+              "end": "2017-09-26 07:00:00",
+              "length_h": 2,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 3,
+          "num_streaks_ge2": 1,
+          "max_streak_h": 2
+        },
+        "missed_repeated_hours_hidden_by_ta1": 0
+      },
+      "xgb": {
+        "exact_label_errors": {
+          "total_error_hours": 0,
+          "num_streaks_ge2": 0,
+          "hours_in_streaks_ge2": 0,
+          "num_streaks_ge4": 0,
+          "max_streak_h": 0,
+          "mean_streak_ge2_h": 0.0,
+          "top_streaks": []
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 0,
+          "num_streaks_ge2": 0,
+          "max_streak_h": 0
+        },
+        "missed_repeated_hours_hidden_by_ta1": 0
+      },
+      "rule": {
+        "exact_label_errors": {
+          "total_error_hours": 1732,
+          "num_streaks_ge2": 576,
+          "hours_in_streaks_ge2": 1677,
+          "num_streaks_ge4": 2,
+          "max_streak_h": 6,
+          "mean_streak_ge2_h": 2.91,
+          "top_streaks": [
+            {
+              "start": "2017-11-18 04:00:00",
+              "end": "2017-11-18 23:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-11-25 05:00:00",
+              "end": "2017-11-25 20:00:00",
+              "length_h": 5,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-05-06 00:00:00",
+              "end": "2017-05-06 02:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-06 05:00:00",
+              "end": "2017-05-06 07:00:00",
+              "length_h": 3,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-08 05:00:00",
+              "end": "2017-05-08 07:00:00",
+              "length_h": 3,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-08 22:00:00",
+              "end": "2017-05-09 00:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-09 05:00:00",
+              "end": "2017-05-09 07:00:00",
+              "length_h": 3,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-09 22:00:00",
+              "end": "2017-05-10 00:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-10 05:00:00",
+              "end": "2017-05-10 07:00:00",
+              "length_h": 3,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-10 22:00:00",
+              "end": "2017-05-11 00:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 883,
+          "num_streaks_ge2": 296,
+          "max_streak_h": 5
+        },
+        "missed_repeated_hours_hidden_by_ta1": 794
+      }
+    },
+    "spot_1x": {
+      "lgbm_cw": {
+        "exact_label_errors": {
+          "total_error_hours": 581,
+          "num_streaks_ge2": 102,
+          "hours_in_streaks_ge2": 229,
+          "num_streaks_ge4": 1,
+          "max_streak_h": 4,
+          "mean_streak_ge2_h": 2.25,
+          "top_streaks": [
+            {
+              "start": "2017-12-29 02:00:00",
+              "end": "2017-12-29 05:00:00",
+              "length_h": 4,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-14 18:00:00",
+              "end": "2017-05-14 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-05-15 01:00:00",
+              "end": "2017-05-15 03:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-20 05:00:00",
+              "end": "2017-05-20 07:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-09-10 18:00:00",
+              "end": "2017-09-10 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-09-11 02:00:00",
+              "end": "2017-09-11 04:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-10-01 17:00:00",
+              "end": "2017-10-01 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-10-09 17:00:00",
+              "end": "2017-10-09 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-10-16 01:00:00",
+              "end": "2017-10-16 03:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-10-29 17:00:00",
+              "end": "2017-10-29 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 525,
+          "num_streaks_ge2": 90,
+          "max_streak_h": 4
+        },
+        "missed_repeated_hours_hidden_by_ta1": 27
+      },
+      "lgbm_plain": {
+        "exact_label_errors": {
+          "total_error_hours": 578,
+          "num_streaks_ge2": 99,
+          "hours_in_streaks_ge2": 225,
+          "num_streaks_ge4": 1,
+          "max_streak_h": 4,
+          "mean_streak_ge2_h": 2.27,
+          "top_streaks": [
+            {
+              "start": "2018-02-23 08:00:00",
+              "end": "2018-02-23 11:00:00",
+              "length_h": 4,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-14 18:00:00",
+              "end": "2017-05-14 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-05-15 01:00:00",
+              "end": "2017-05-15 03:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-20 05:00:00",
+              "end": "2017-05-20 07:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-06-11 18:00:00",
+              "end": "2017-06-11 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-07-10 10:00:00",
+              "end": "2017-07-10 12:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-09-10 18:00:00",
+              "end": "2017-09-10 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-09-11 02:00:00",
+              "end": "2017-09-11 04:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-10-01 17:00:00",
+              "end": "2017-10-01 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-10-09 17:00:00",
+              "end": "2017-10-09 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 523,
+          "num_streaks_ge2": 92,
+          "max_streak_h": 4
+        },
+        "missed_repeated_hours_hidden_by_ta1": 18
+      },
+      "xgb": {
+        "exact_label_errors": {
+          "total_error_hours": 575,
+          "num_streaks_ge2": 104,
+          "hours_in_streaks_ge2": 232,
+          "num_streaks_ge4": 1,
+          "max_streak_h": 4,
+          "mean_streak_ge2_h": 2.23,
+          "top_streaks": [
+            {
+              "start": "2017-12-29 02:00:00",
+              "end": "2017-12-29 05:00:00",
+              "length_h": 4,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-14 18:00:00",
+              "end": "2017-05-14 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-05-15 01:00:00",
+              "end": "2017-05-15 03:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-05-20 05:00:00",
+              "end": "2017-05-20 07:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-06-11 18:00:00",
+              "end": "2017-06-11 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-09-10 18:00:00",
+              "end": "2017-09-10 20:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-09-11 02:00:00",
+              "end": "2017-09-11 04:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-10-01 17:00:00",
+              "end": "2017-10-01 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-10-09 17:00:00",
+              "end": "2017-10-09 19:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "DISCHARGE"
+            },
+            {
+              "start": "2017-10-16 01:00:00",
+              "end": "2017-10-16 03:00:00",
+              "length_h": 3,
+              "dominant_true": "HOLD",
+              "dominant_pred": "CHARGE"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 525,
+          "num_streaks_ge2": 97,
+          "max_streak_h": 4
+        },
+        "missed_repeated_hours_hidden_by_ta1": 17
+      },
+      "rule": {
+        "exact_label_errors": {
+          "total_error_hours": 2211,
+          "num_streaks_ge2": 583,
+          "hours_in_streaks_ge2": 1597,
+          "num_streaks_ge4": 78,
+          "max_streak_h": 7,
+          "mean_streak_ge2_h": 2.74,
+          "top_streaks": [
+            {
+              "start": "2017-12-26 08:00:00",
+              "end": "2017-12-26 14:00:00",
+              "length_h": 7,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2018-01-07 07:00:00",
+              "end": "2018-01-07 13:00:00",
+              "length_h": 7,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2018-02-23 08:00:00",
+              "end": "2018-02-23 14:00:00",
+              "length_h": 7,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "HOLD"
+            },
+            {
+              "start": "2017-05-03 07:00:00",
+              "end": "2017-05-03 12:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-06-22 00:00:00",
+              "end": "2017-06-22 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-07-04 00:00:00",
+              "end": "2017-07-04 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-07-10 00:00:00",
+              "end": "2017-07-10 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-07-11 00:00:00",
+              "end": "2017-07-11 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-07-18 00:00:00",
+              "end": "2017-07-18 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            },
+            {
+              "start": "2017-07-20 00:00:00",
+              "end": "2017-07-20 05:00:00",
+              "length_h": 6,
+              "dominant_true": "CHARGE",
+              "dominant_pred": "CHARGE"
+            }
+          ]
+        },
+        "cl_ta1_errors_gt_1yen": {
+          "total_error_hours": 2072,
+          "num_streaks_ge2": 546,
+          "max_streak_h": 7
+        },
+        "missed_repeated_hours_hidden_by_ta1": 139
+      }
+    }
+  },
+  "diagnostic_trainval_only_note": "DIAGNOSTIC EXPERIMENTS ONLY \u2014 trained on train (2015-01..2016-04), evaluated on validation (2016-05..2017-04). NOT new test results.",
+  "diagnostic_trainval": {
+    "tou_1x": [
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "A1_full__cw_full",
+        "description": "Baseline (frozen CW-LGBM)",
+        "n_features": 58,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 29.5,
+        "val_cl_macro_f1": 0.75075,
+        "val_cl_f1_charge": 0.99943,
+        "val_cl_f1_hold": 0.91062,
+        "val_cl_f1_discharge": 0.34222,
+        "val_opt_ta_1.0": 0.92054,
+        "val_cl_ta_1.0": 0.92134,
+        "val_raw_sav_yen": 79683.21,
+        "val_raw_capture_pct": 39.9,
+        "val_term_soc_pct": 95.0,
+        "val_adj_sav_yen": 83214.9,
+        "val_adj_capture_pct": 41.67
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "A2_no_raw_price__cw_full",
+        "description": "Drop raw price levels",
+        "n_features": 48,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 29.5,
+        "val_cl_macro_f1": 0.99914,
+        "val_cl_f1_charge": 0.99943,
+        "val_cl_f1_hold": 0.99971,
+        "val_cl_f1_discharge": 0.99827,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99989,
+        "val_raw_sav_yen": 197985.81,
+        "val_raw_capture_pct": 99.14,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 197985.81,
+        "val_adj_capture_pct": 99.14
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "A3_no_any_price__cw_full",
+        "description": "Drop ALL price features",
+        "n_features": 35,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 29.5,
+        "val_cl_macro_f1": 0.9985,
+        "val_cl_f1_charge": 0.99886,
+        "val_cl_f1_hold": 0.9995,
+        "val_cl_f1_discharge": 0.99713,
+        "val_opt_ta_1.0": 1.0,
+        "val_cl_ta_1.0": 0.99954,
+        "val_raw_sav_yen": 197891.72,
+        "val_raw_capture_pct": 99.09,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 197891.72,
+        "val_adj_capture_pct": 99.09
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "A4_ratio_price__cw_full",
+        "description": "Replace levels w/ ratios",
+        "n_features": 52,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 29.5,
+        "val_cl_macro_f1": 0.99914,
+        "val_cl_f1_charge": 0.99943,
+        "val_cl_f1_hold": 0.99971,
+        "val_cl_f1_discharge": 0.99827,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99989,
+        "val_raw_sav_yen": 197985.81,
+        "val_raw_capture_pct": 99.14,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 197985.81,
+        "val_adj_capture_pct": 99.14
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "B1_full__plain",
+        "description": "Unweighted (same params)",
+        "n_features": 58,
+        "weight_mode": "plain",
+        "discharge_weight_sum": 1146.0,
+        "val_cl_macro_f1": 0.99893,
+        "val_cl_f1_charge": 0.99714,
+        "val_cl_f1_hold": 0.99964,
+        "val_cl_f1_discharge": 1.0,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99954,
+        "val_raw_sav_yen": 198561.17,
+        "val_raw_capture_pct": 99.42,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 198561.17,
+        "val_adj_capture_pct": 99.42
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "B2_full__cw_floor_0.25",
+        "description": "Floor weight >= 0.25",
+        "n_features": 58,
+        "weight_mode": "cw_floor_0.25",
+        "discharge_weight_sum": 255.6,
+        "val_cl_macro_f1": 0.63552,
+        "val_cl_f1_charge": 0.66106,
+        "val_cl_f1_hold": 0.88889,
+        "val_cl_f1_discharge": 0.35662,
+        "val_opt_ta_1.0": 0.93109,
+        "val_cl_ta_1.0": 0.8804,
+        "val_raw_sav_yen": 67136.6,
+        "val_raw_capture_pct": 33.62,
+        "val_term_soc_pct": 95.0,
+        "val_adj_sav_yen": 70668.29,
+        "val_adj_capture_pct": 35.39
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "B3_full__cw_floor_0.50",
+        "description": "Floor weight >= 0.50",
+        "n_features": 58,
+        "weight_mode": "cw_floor_0.50",
+        "discharge_weight_sum": 460.3,
+        "val_cl_macro_f1": 0.60681,
+        "val_cl_f1_charge": 0.67122,
+        "val_cl_f1_hold": 0.88371,
+        "val_cl_f1_discharge": 0.26549,
+        "val_opt_ta_1.0": 0.93109,
+        "val_cl_ta_1.0": 0.88155,
+        "val_raw_sav_yen": 61997.38,
+        "val_raw_capture_pct": 31.04,
+        "val_term_soc_pct": 95.0,
+        "val_adj_sav_yen": 65529.07,
+        "val_adj_capture_pct": 32.81
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "B4_full__cw_within_class",
+        "description": "Normalize regret per class",
+        "n_features": 58,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1146.0,
+        "val_cl_macro_f1": 0.59572,
+        "val_cl_f1_charge": 0.875,
+        "val_cl_f1_hold": 0.90667,
+        "val_cl_f1_discharge": 0.00548,
+        "val_opt_ta_1.0": 0.96159,
+        "val_cl_ta_1.0": 0.94829,
+        "val_raw_sav_yen": 60923.61,
+        "val_raw_capture_pct": 30.51,
+        "val_term_soc_pct": 95.0,
+        "val_adj_sav_yen": 64455.3,
+        "val_adj_capture_pct": 32.27
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "C1_no_raw__plain",
+        "description": "No raw price + unweighted",
+        "n_features": 48,
+        "weight_mode": "plain",
+        "discharge_weight_sum": 1146.0,
+        "val_cl_macro_f1": 0.99893,
+        "val_cl_f1_charge": 0.99828,
+        "val_cl_f1_hold": 0.99964,
+        "val_cl_f1_discharge": 0.99885,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99943,
+        "val_raw_sav_yen": 199025.48,
+        "val_raw_capture_pct": 99.66,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 199025.48,
+        "val_adj_capture_pct": 99.66
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "C2_no_raw__cw_floor_0.50",
+        "description": "No raw price + floor 0.50",
+        "n_features": 48,
+        "weight_mode": "cw_floor_0.50",
+        "discharge_weight_sum": 460.3,
+        "val_cl_macro_f1": 0.98213,
+        "val_cl_f1_charge": 0.9521,
+        "val_cl_f1_hold": 0.9943,
+        "val_cl_f1_discharge": 1.0,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99083,
+        "val_raw_sav_yen": 184112.44,
+        "val_raw_capture_pct": 92.19,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 184112.44,
+        "val_adj_capture_pct": 92.19
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "C3_no_raw__cw_within_class",
+        "description": "No raw price + class-norm",
+        "n_features": 48,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1146.0,
+        "val_cl_macro_f1": 0.99744,
+        "val_cl_f1_charge": 0.99318,
+        "val_cl_f1_hold": 0.99914,
+        "val_cl_f1_discharge": 1.0,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99989,
+        "val_raw_sav_yen": 198561.17,
+        "val_raw_capture_pct": 99.42,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 198561.17,
+        "val_adj_capture_pct": 99.42
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "tou_1x",
+        "experiment": "C4_ratio__cw_within_class",
+        "description": "Ratio price + class-norm",
+        "n_features": 52,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1146.0,
+        "val_cl_macro_f1": 0.99979,
+        "val_cl_f1_charge": 0.99943,
+        "val_cl_f1_hold": 0.99993,
+        "val_cl_f1_discharge": 1.0,
+        "val_opt_ta_1.0": 0.99989,
+        "val_cl_ta_1.0": 0.99989,
+        "val_raw_sav_yen": 198561.17,
+        "val_raw_capture_pct": 99.42,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 198561.17,
+        "val_adj_capture_pct": 99.42
+      }
+    ],
+    "spot_1x": [
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "A1_full__cw_full",
+        "description": "Baseline (frozen CW-LGBM)",
+        "n_features": 58,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 769.9,
+        "val_cl_macro_f1": 0.8649,
+        "val_cl_f1_charge": 0.79274,
+        "val_cl_f1_hold": 0.93083,
+        "val_cl_f1_discharge": 0.87111,
+        "val_opt_ta_1.0": 0.95092,
+        "val_cl_ta_1.0": 0.91824,
+        "val_raw_sav_yen": 496705.92,
+        "val_raw_capture_pct": 90.49,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 496705.92,
+        "val_adj_capture_pct": 90.49
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "A2_no_raw_price__cw_full",
+        "description": "Drop raw price levels",
+        "n_features": 48,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 769.9,
+        "val_cl_macro_f1": 0.86935,
+        "val_cl_f1_charge": 0.80327,
+        "val_cl_f1_hold": 0.93369,
+        "val_cl_f1_discharge": 0.87109,
+        "val_opt_ta_1.0": 0.95024,
+        "val_cl_ta_1.0": 0.92191,
+        "val_raw_sav_yen": 495273.35,
+        "val_raw_capture_pct": 90.23,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 495273.35,
+        "val_adj_capture_pct": 90.23
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "A3_no_any_price__cw_full",
+        "description": "Drop ALL price features",
+        "n_features": 35,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 769.9,
+        "val_cl_macro_f1": 0.57238,
+        "val_cl_f1_charge": 0.4505,
+        "val_cl_f1_hold": 0.80167,
+        "val_cl_f1_discharge": 0.46498,
+        "val_opt_ta_1.0": 0.82938,
+        "val_cl_ta_1.0": 0.73719,
+        "val_raw_sav_yen": 318795.9,
+        "val_raw_capture_pct": 58.08,
+        "val_term_soc_pct": 36.8792,
+        "val_adj_sav_yen": 318996.99,
+        "val_adj_capture_pct": 58.11
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "A4_ratio_price__cw_full",
+        "description": "Replace levels w/ ratios",
+        "n_features": 52,
+        "weight_mode": "cw_full",
+        "discharge_weight_sum": 769.9,
+        "val_cl_macro_f1": 0.87235,
+        "val_cl_f1_charge": 0.81202,
+        "val_cl_f1_hold": 0.93446,
+        "val_cl_f1_discharge": 0.87058,
+        "val_opt_ta_1.0": 0.95127,
+        "val_cl_ta_1.0": 0.92306,
+        "val_raw_sav_yen": 497094.06,
+        "val_raw_capture_pct": 90.56,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 497094.06,
+        "val_adj_capture_pct": 90.56
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "B1_full__plain",
+        "description": "Unweighted (same params)",
+        "n_features": 58,
+        "weight_mode": "plain",
+        "discharge_weight_sum": 1368.0,
+        "val_cl_macro_f1": 0.86565,
+        "val_cl_f1_charge": 0.78816,
+        "val_cl_f1_hold": 0.93091,
+        "val_cl_f1_discharge": 0.87787,
+        "val_opt_ta_1.0": 0.94783,
+        "val_cl_ta_1.0": 0.91721,
+        "val_raw_sav_yen": 495491.84,
+        "val_raw_capture_pct": 90.26,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 495491.84,
+        "val_adj_capture_pct": 90.26
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "B2_full__cw_floor_0.25",
+        "description": "Floor weight >= 0.25",
+        "n_features": 58,
+        "weight_mode": "cw_floor_0.25",
+        "discharge_weight_sum": 864.2,
+        "val_cl_macro_f1": 0.86417,
+        "val_cl_f1_charge": 0.78662,
+        "val_cl_f1_hold": 0.93019,
+        "val_cl_f1_discharge": 0.87571,
+        "val_opt_ta_1.0": 0.94806,
+        "val_cl_ta_1.0": 0.91698,
+        "val_raw_sav_yen": 495037.74,
+        "val_raw_capture_pct": 90.18,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 495037.74,
+        "val_adj_capture_pct": 90.18
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "B3_full__cw_floor_0.50",
+        "description": "Floor weight >= 0.50",
+        "n_features": 58,
+        "weight_mode": "cw_floor_0.50",
+        "discharge_weight_sum": 976.9,
+        "val_cl_macro_f1": 0.86723,
+        "val_cl_f1_charge": 0.79691,
+        "val_cl_f1_hold": 0.93205,
+        "val_cl_f1_discharge": 0.87273,
+        "val_opt_ta_1.0": 0.94955,
+        "val_cl_ta_1.0": 0.91928,
+        "val_raw_sav_yen": 493909.7,
+        "val_raw_capture_pct": 89.98,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 493909.7,
+        "val_adj_capture_pct": 89.98
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "B4_full__cw_within_class",
+        "description": "Normalize regret per class",
+        "n_features": 58,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1368.0,
+        "val_cl_macro_f1": 0.8665,
+        "val_cl_f1_charge": 0.79508,
+        "val_cl_f1_hold": 0.93139,
+        "val_cl_f1_discharge": 0.87304,
+        "val_opt_ta_1.0": 0.94989,
+        "val_cl_ta_1.0": 0.91882,
+        "val_raw_sav_yen": 497253.73,
+        "val_raw_capture_pct": 90.59,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 497253.73,
+        "val_adj_capture_pct": 90.59
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "C1_no_raw__plain",
+        "description": "No raw price + unweighted",
+        "n_features": 48,
+        "weight_mode": "plain",
+        "discharge_weight_sum": 1368.0,
+        "val_cl_macro_f1": 0.86591,
+        "val_cl_f1_charge": 0.79304,
+        "val_cl_f1_hold": 0.93142,
+        "val_cl_f1_discharge": 0.87328,
+        "val_opt_ta_1.0": 0.94794,
+        "val_cl_ta_1.0": 0.9171,
+        "val_raw_sav_yen": 492379.92,
+        "val_raw_capture_pct": 89.7,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 492379.92,
+        "val_adj_capture_pct": 89.7
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "C2_no_raw__cw_floor_0.50",
+        "description": "No raw price + floor 0.50",
+        "n_features": 48,
+        "weight_mode": "cw_floor_0.50",
+        "discharge_weight_sum": 976.9,
+        "val_cl_macro_f1": 0.86423,
+        "val_cl_f1_charge": 0.78872,
+        "val_cl_f1_hold": 0.93053,
+        "val_cl_f1_discharge": 0.87343,
+        "val_opt_ta_1.0": 0.94783,
+        "val_cl_ta_1.0": 0.91652,
+        "val_raw_sav_yen": 493926.84,
+        "val_raw_capture_pct": 89.98,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 493926.84,
+        "val_adj_capture_pct": 89.98
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "C3_no_raw__cw_within_class",
+        "description": "No raw price + class-norm",
+        "n_features": 48,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1368.0,
+        "val_cl_macro_f1": 0.86853,
+        "val_cl_f1_charge": 0.79954,
+        "val_cl_f1_hold": 0.93256,
+        "val_cl_f1_discharge": 0.87349,
+        "val_opt_ta_1.0": 0.95115,
+        "val_cl_ta_1.0": 0.91973,
+        "val_raw_sav_yen": 497770.76,
+        "val_raw_capture_pct": 90.68,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 497770.76,
+        "val_adj_capture_pct": 90.68
+      },
+      {
+        "label": "DIAGNOSTIC_ONLY_TRAIN_VAL",
+        "scenario": "spot_1x",
+        "experiment": "C4_ratio__cw_within_class",
+        "description": "Ratio price + class-norm",
+        "n_features": 52,
+        "weight_mode": "cw_within_class",
+        "discharge_weight_sum": 1368.0,
+        "val_cl_macro_f1": 0.86341,
+        "val_cl_f1_charge": 0.78893,
+        "val_cl_f1_hold": 0.92976,
+        "val_cl_f1_discharge": 0.87153,
+        "val_opt_ta_1.0": 0.94748,
+        "val_cl_ta_1.0": 0.91629,
+        "val_raw_sav_yen": 493936.64,
+        "val_raw_capture_pct": 89.98,
+        "val_term_soc_pct": 30.0,
+        "val_adj_sav_yen": 493936.64,
+        "val_adj_capture_pct": 89.98
+      }
+    ]
+  }
+}

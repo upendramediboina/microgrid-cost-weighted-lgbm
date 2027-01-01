@@ -1,0 +1,22 @@
+{
+  "locked": true,
+  "locked_until_stage": 7,
+  "note": "Test set is cryptographically fingerprinted and blocked by src.data_access.load_locked_test() until Stage 7 final evaluation. Dataset ends 2018-04-24 23:00 per Vink et al. (2019).",
+  "date_start": "2017-05-01 00:00",
+  "date_end": "2018-04-24 23:00",
+  "n_rows": 8580,
+  "files": {
+    "test_unscaled.csv": {
+      "sha256": "c7579b1f96ceb3792c27a6eef53209d129dce683dcb2facc5b93b262a194523e",
+      "bytes": 4060184
+    },
+    "test_scaled.csv": {
+      "sha256": "25b9d10ea05a07acfae7a490f1d83a57bf1422aefd7a9318a3a1c08ea7dc7d95",
+      "bytes": 6408901
+    },
+    "y_test.csv": {
+      "sha256": "7692c3949e42c07cf09a1eb8d08b57f35a0076cc8b0f985aeb11292ebca347dc",
+      "bytes": 246284
+    }
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "stage1_7_unchanged_verified": true,
+  "frozen_protocol_used": "extension/reports/phase4/frozen_pretest_protocol.json",
+  "prior_test_exposure_disclosure": "The test dates (2017-05-01 to 2018-04-24) were already viewed once in Stage 7 of the original project for tou_1x. All extension model choices below were selected strictly on validation (2016-05-01 to 2017-04-30).",
+  "n_bootstrap_weeks": 2000,
+  "tie_aware_note": "Closed-loop tie-aware accuracy can penalize harmless timing shifts because the model's evolving SOC differs from the optimizer's SOC used to construct the regret matrix.",
+  "price_shift_note": "On tou_1x, the FIT surcharge level shift in May 2016 (combined with low DISCHARGE sample weights) is a likely explanation for LightGBM's validation/test drop, not a proven causal claim.",
+  "tou_1x": {
+    "scenario": "tou_1x",
+    "test_period": "2017-05-01 00:00:00 to 2018-04-24 23:00:00",
+    "test_model_ready_rows": 8580,
+    "terminal_valuation_price_yen_kwh": 17.0473,
+    "lp_oracle_test": {
+      "no_battery_cost_yen": 109602412.1,
+      "purchase_cost_yen": 109346336.85,
+      "wear_cost_yen": 61107.5,
+      "terminal_soc_pct": 30.0,
+      "terminal_soc_value_yen": 0.0,
+      "adj_net_savings_yen": 194967.75
+    },
+    "spearman_f1_vs_savings_all": {
+      "rho": 0.432,
+      "p_value": 0.06477
+    },
+    "spearman_f1_vs_savings_with_soc": {
+      "rho": 0.1662,
+      "p_value": 0.64639
+    },
+    "paired_differences": [
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "xgb__with_soc",
+        "diff_net_savings_yen": -57628.59,
+        "diff_sav_ci95_yen": [
+          -90309.85,
+          -23438.05
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": -29.56,
+        "diff_capture_ci95_pp": [
+          -47.57,
+          -11.84
+        ],
+        "diff_macro_f1": -0.07983,
+        "diff_f1_ci95": [
+          -0.11256,
+          -0.05283
+        ],
+        "f1_ci_excludes_zero": true
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "lgbm_plain__with_soc",
+        "diff_net_savings_yen": -57437.57,
+        "diff_sav_ci95_yen": [
+          -90119.63,
+          -23438.05
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": -29.46,
+        "diff_capture_ci95_pp": [
+          -47.57,
+          -11.77
+        ],
+        "diff_macro_f1": -0.07896,
+        "diff_f1_ci95": [
+          -0.11234,
+          -0.05176
+        ],
+        "f1_ci_excludes_zero": true
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "rule__with_soc",
+        "diff_net_savings_yen": -55626.51,
+        "diff_sav_ci95_yen": [
+          -88383.27,
+          -22630.29
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": -28.53,
+        "diff_capture_ci95_pp": [
+          -46.61,
+          -11.66
+        ],
+        "diff_macro_f1": 0.29638,
+        "diff_f1_ci95": [
+          0.2636,
+          0.32342
+        ],
+        "f1_ci_excludes_zero": true
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "soft_vote__with_soc",
+        "diff_net_savings_yen": -57628.59,
+        "diff_sav_ci95_yen": [
+          -90103.33,
+          -23933.8
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": -29.56,
+        "diff_capture_ci95_pp": [
+          -47.54,
+          -12.06
+        ],
+        "diff_macro_f1": -0.07961,
+        "diff_f1_ci95": [
+          -0.11234,
+          -0.05243
+        ],
+        "f1_ci_excludes_zero": true
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "lookup__no_soc",
+        "diff_net_savings_yen": -57628.59,
+        "diff_sav_ci95_yen": [
+          -90103.33,
+          -23933.8
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": -29.56,
+        "diff_capture_ci95_pp": [
+          -47.54,
+          -12.06
+        ],
+        "diff_macro_f1": -0.07961,
+        "diff_f1_ci95": [
+          -0.11234,
+          -0.05243
+        ],
+        "f1_ci_excludes_zero": true
+      }
+    ],
+    "sensitivity": [
+      {
+        "scenario": "tou_1x",
+        "setting": "capacity_0.5x",
+        "capacity_kwh": 163.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 97483.88,
+        "lp_eq_cycles": 187.4,
+        "cw_lgbm_adj_sav_yen": 68482.87,
+        "cw_lgbm_capture_pct": 70.25
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "baseline",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 194967.75,
+        "lp_eq_cycles": 187.4,
+        "cw_lgbm_adj_sav_yen": 136205.4,
+        "cw_lgbm_capture_pct": 69.86
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "capacity_2.0x",
+        "capacity_kwh": 652.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 382853.49,
+        "lp_eq_cycles": 187.4,
+        "cw_lgbm_adj_sav_yen": 210976.54,
+        "cw_lgbm_capture_pct": 55.11
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "eff_0.90",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.9,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 75732.64,
+        "lp_eq_cycles": 188.2,
+        "cw_lgbm_adj_sav_yen": 59297.34,
+        "cw_lgbm_capture_pct": 78.3
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "eff_0.98",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.98,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 263767.95,
+        "lp_eq_cycles": 187.2,
+        "cw_lgbm_adj_sav_yen": 180570.03,
+        "cw_lgbm_capture_pct": 68.46
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "wear_0.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.0,
+        "lp_oracle_adj_sav_yen": 256075.25,
+        "lp_eq_cycles": 187.4,
+        "cw_lgbm_adj_sav_yen": 175318.71,
+        "cw_lgbm_capture_pct": 68.46
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "wear_1.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 1.0,
+        "lp_oracle_adj_sav_yen": 133860.25,
+        "lp_eq_cycles": 187.4,
+        "cw_lgbm_adj_sav_yen": 97092.09,
+        "cw_lgbm_capture_pct": 72.53
+      },
+      {
+        "scenario": "tou_1x",
+        "setting": "wear_2.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 2.0,
+        "lp_oracle_adj_sav_yen": 26481.51,
+        "lp_eq_cycles": 48.8,
+        "cw_lgbm_adj_sav_yen": 18865.48,
+        "cw_lgbm_capture_pct": 71.24
+      }
+    ]
+  },
+  "spot_1x": {
+    "scenario": "spot_1x",
+    "test_period": "2017-05-01 00:00:00 to 2018-04-24 23:00:00",
+    "test_model_ready_rows": 8580,
+    "terminal_valuation_price_yen_kwh": 9.5577,
+    "lp_oracle_test": {
+      "no_battery_cost_yen": 62483467.84,
+      "purchase_cost_yen": 61967923.92,
+      "wear_cost_yen": 94698.14,
+      "terminal_soc_pct": 30.0,
+      "terminal_soc_value_yen": 0.0,
+      "adj_net_savings_yen": 420845.78
+    },
+    "spearman_f1_vs_savings_all": {
+      "rho": 0.7404,
+      "p_value": 0.00029
+    },
+    "spearman_f1_vs_savings_with_soc": {
+      "rho": 0.8667,
+      "p_value": 0.00117
+    },
+    "paired_differences": [
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "xgb__with_soc",
+        "diff_net_savings_yen": 2457.6,
+        "diff_sav_ci95_yen": [
+          -2568.71,
+          7821.78
+        ],
+        "sav_ci_excludes_zero": false,
+        "diff_oracle_capture_pp": 0.58,
+        "diff_capture_ci95_pp": [
+          -0.67,
+          1.94
+        ],
+        "diff_macro_f1": -0.00095,
+        "diff_f1_ci95": [
+          -0.00538,
+          0.00347
+        ],
+        "f1_ci_excludes_zero": false
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "lgbm_plain__with_soc",
+        "diff_net_savings_yen": 1502.02,
+        "diff_sav_ci95_yen": [
+          -4408.71,
+          7201.95
+        ],
+        "sav_ci_excludes_zero": false,
+        "diff_oracle_capture_pp": 0.36,
+        "diff_capture_ci95_pp": [
+          -1.04,
+          1.76
+        ],
+        "diff_macro_f1": -0.00117,
+        "diff_f1_ci95": [
+          -0.0062,
+          0.00371
+        ],
+        "f1_ci_excludes_zero": false
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "rule__with_soc",
+        "diff_net_savings_yen": 97711.79,
+        "diff_sav_ci95_yen": [
+          60937.58,
+          149284.42
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": 23.22,
+        "diff_capture_ci95_pp": [
+          17.58,
+          28.59
+        ],
+        "diff_macro_f1": 0.28482,
+        "diff_f1_ci95": [
+          0.26453,
+          0.30478
+        ],
+        "f1_ci_excludes_zero": true
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "soft_vote__with_soc",
+        "diff_net_savings_yen": 4885.15,
+        "diff_sav_ci95_yen": [
+          695.11,
+          9373.76
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": 1.16,
+        "diff_capture_ci95_pp": [
+          0.17,
+          2.29
+        ],
+        "diff_macro_f1": 0.00138,
+        "diff_f1_ci95": [
+          -0.0025,
+          0.00527
+        ],
+        "f1_ci_excludes_zero": false
+      },
+      {
+        "main_model": "lgbm_cw__with_soc",
+        "comparison_model": "lookup__no_soc",
+        "diff_net_savings_yen": 210698.84,
+        "diff_sav_ci95_yen": [
+          149634.3,
+          299922.65
+        ],
+        "sav_ci_excludes_zero": true,
+        "diff_oracle_capture_pp": 50.07,
+        "diff_capture_ci95_pp": [
+          41.04,
+          59.19
+        ],
+        "diff_macro_f1": 0.33146,
+        "diff_f1_ci95": [
+          0.3082,
+          0.3574
+        ],
+        "f1_ci_excludes_zero": true
+      }
+    ],
+    "sensitivity": [
+      {
+        "scenario": "spot_1x",
+        "setting": "capacity_0.5x",
+        "capacity_kwh": 163.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 251636.95,
+        "lp_eq_cycles": 331.2,
+        "cw_lgbm_adj_sav_yen": 203445.3,
+        "cw_lgbm_capture_pct": 80.85
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "baseline",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 420845.78,
+        "lp_eq_cycles": 290.5,
+        "cw_lgbm_adj_sav_yen": 378085.0,
+        "cw_lgbm_capture_pct": 89.84
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "capacity_2.0x",
+        "capacity_kwh": 652.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 640245.25,
+        "lp_eq_cycles": 239.7,
+        "cw_lgbm_adj_sav_yen": 541239.49,
+        "cw_lgbm_capture_pct": 84.54
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "eff_0.90",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.9,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 318501.84,
+        "lp_eq_cycles": 225.4,
+        "cw_lgbm_adj_sav_yen": 271230.66,
+        "cw_lgbm_capture_pct": 85.16
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "eff_0.98",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.98,
+        "wear_cost_yen_kwh": 0.5,
+        "lp_oracle_adj_sav_yen": 490272.32,
+        "lp_eq_cycles": 331.0,
+        "cw_lgbm_adj_sav_yen": 441792.52,
+        "cw_lgbm_capture_pct": 90.11
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "wear_0.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 0.0,
+        "lp_oracle_adj_sav_yen": 526226.24,
+        "lp_eq_cycles": 356.8,
+        "cw_lgbm_adj_sav_yen": 467806.39,
+        "cw_lgbm_capture_pct": 88.9
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "wear_1.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 1.0,
+        "lp_oracle_adj_sav_yen": 335517.37,
+        "lp_eq_cycles": 228.9,
+        "cw_lgbm_adj_sav_yen": 288363.61,
+        "cw_lgbm_capture_pct": 85.95
+      },
+      {
+        "scenario": "spot_1x",
+        "setting": "wear_2.00",
+        "capacity_kwh": 326.0,
+        "eff_one_way": 0.95,
+        "wear_cost_yen_kwh": 2.0,
+        "lp_oracle_adj_sav_yen": 225846.58,
+        "lp_eq_cycles": 113.7,
+        "cw_lgbm_adj_sav_yen": 108920.83,
+        "cw_lgbm_capture_pct": 48.23
+      }
+    ]
+  }
+}

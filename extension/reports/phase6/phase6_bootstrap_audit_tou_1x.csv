@@ -1,0 +1,7 @@
+scenario,key,full_year_raw_cap_pct,full_year_adj_cap_pct,n_iso_weeks,weeks_model_beats_lp_gt1yen,weeks_model_loses_lp_gt1yen,max_week_gain_over_lp_yen,min_week_gain_over_lp_yen,min_boot_lp_sum_yen,p5_old_cap_ci95_lo,p5_old_cap_ci95_hi,replay_1w_cap_ci95_lo,replay_1w_cap_ci95_hi,frac_boot_1w_gt_100pct,block_4w_cap_ci95_lo,block_4w_cap_ci95_hi,oracle_diff_ci95_lo_yen,oracle_diff_ci95_hi_yen,full_lp_anchored_cap_ci95_lo,full_lp_anchored_cap_ci95_hi,full_year_diff_yen
+tou_1x,lgbm_cw__with_soc,69.86,69.86,52,7,26,3497.47,-6331.88,166278.36,51.2,87.11,51.2,87.11,0.0,48.0,86.76,-91631.4,-25050.25,53.0,87.15,-58762.35
+tou_1x,lgbm_plain__with_soc,99.32,99.32,52,2,2,2822.4,-4064.35,166278.36,93.64,104.1,93.64,104.1,0.3805,95.23,102.86,-12275.87,8276.19,93.7,104.24,-1324.78
+tou_1x,xgb__with_soc,99.42,99.42,52,2,1,2822.4,-4064.35,166278.36,93.68,104.22,93.68,104.22,0.421,95.33,102.95,-12084.86,8467.2,93.8,104.34,-1133.77
+tou_1x,cat__with_soc,99.68,99.68,52,0,2,0.0,-508.62,166278.36,99.07,100.0,99.07,100.0,0.0,98.99,100.0,-1744.68,-0.0,99.11,100.0,-618.03
+tou_1x,rf__with_soc,99.42,99.42,52,1,2,2822.4,-3389.28,166278.36,94.45,103.88,94.45,103.88,0.3375,95.71,102.59,-10734.73,7333.43,94.49,103.76,-1133.77
+tou_1x,rule__with_soc,98.39,99.89,52,1,2,675.07,-2822.4,166278.36,94.65,100.68,94.65,100.68,0.1255,94.77,100.31,-9769.14,1350.13,94.99,100.69,-3135.84

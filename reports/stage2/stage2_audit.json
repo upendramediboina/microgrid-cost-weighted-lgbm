@@ -1,0 +1,215 @@
+{
+  "solver": "HiGHS",
+  "runtime_seconds": 20.41,
+  "n_rolling_windows": 1210,
+  "assumptions": {
+    "horizon_hours": 48,
+    "apply_hours": 24,
+    "battery_capacity_kwh": 326.0,
+    "max_power_kw": 90.0,
+    "soc_min_pct": 30.0,
+    "soc_max_pct": 95.0,
+    "init_soc_pct": 95.0,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "round_trip_efficiency": 0.9025,
+    "grid_export_allowed": false,
+    "excess_solar_policy": "curtailed (wasted)",
+    "wear_cost_yen_per_kwh_throughput": 0.5,
+    "tie_break_eps_yen_per_kwh": 0.0001,
+    "tie_break_rule": "charge as late as possible, discharge as early as possible on equal-cost ties",
+    "hold_deadband_kw": 1.0,
+    "maintenance_gap_policy": "hold idle (c=d=0), carry SOC across, exclude 36 h from labels"
+  },
+  "total_hours": 29040,
+  "valid_label_hours": 29004,
+  "maintenance_gap_hours": 36,
+  "class_counts": {
+    "CHARGE": 2901,
+    "HOLD": 23200,
+    "DISCHARGE": 2903
+  },
+  "class_percentages": {
+    "CHARGE": 10.0,
+    "HOLD": 79.99,
+    "DISCHARGE": 10.01
+  },
+  "split_label_summary": {
+    "train": {
+      "total_rows": 11664,
+      "valid_rows": 11651,
+      "maintenance_gap_rows": 13,
+      "counts": {
+        "CHARGE": 1161,
+        "HOLD": 9327,
+        "DISCHARGE": 1163
+      }
+    },
+    "val": {
+      "total_rows": 8760,
+      "valid_rows": 8748,
+      "maintenance_gap_rows": 12,
+      "counts": {
+        "CHARGE": 876,
+        "HOLD": 6996,
+        "DISCHARGE": 876
+      }
+    },
+    "test": {
+      "total_rows": 8616,
+      "valid_rows": 8605,
+      "maintenance_gap_rows": 11,
+      "counts": {
+        "CHARGE": 864,
+        "HOLD": 6877,
+        "DISCHARGE": 864
+      }
+    }
+  },
+  "checks": {
+    "max_power_balance_residual_kw": 2.274e-13,
+    "max_soc_dynamics_residual_kwh": 5.684e-14,
+    "max_soc_continuity_residual_pct": 0.0,
+    "max_simultaneous_charge_discharge_kw": 0.0,
+    "min_opt_soc_pct": 30.0,
+    "max_opt_soc_pct": 95.0,
+    "max_opt_charge_kw": 90.0,
+    "max_opt_discharge_kw": 90.0,
+    "total_curtailed_solar_kwh": 0.0,
+    "tie_break_reverse_order_identical_actions": true,
+    "tie_break_reverse_order_max_diff_kw": 0.0
+  },
+  "economics_full_dataset": {
+    "no_battery_purchase_cost_yen": 331837412.91,
+    "historical_actual_purchase_cost_yen": 332244901.07,
+    "lp_oracle_purchase_cost_yen": 330972532.27,
+    "lp_oracle_wear_cost_yen": 205255.11,
+    "purchase_savings_vs_no_batt_yen": 864880.64,
+    "net_savings_after_wear_yen": 659625.53,
+    "savings_vs_historical_yen": 1272368.8,
+    "total_throughput_kwh": 410510.22,
+    "equivalent_full_cycles": 629.6
+  },
+  "class_counts_by_hour": {
+    "0": {
+      "CHARGE": 0,
+      "HOLD": 1209,
+      "DISCHARGE": 1
+    },
+    "1": {
+      "CHARGE": 0,
+      "HOLD": 1209,
+      "DISCHARGE": 1
+    },
+    "2": {
+      "CHARGE": 0,
+      "HOLD": 1209,
+      "DISCHARGE": 1
+    },
+    "3": {
+      "CHARGE": 0,
+      "HOLD": 1210,
+      "DISCHARGE": 0
+    },
+    "4": {
+      "CHARGE": 3,
+      "HOLD": 1207,
+      "DISCHARGE": 0
+    },
+    "5": {
+      "CHARGE": 966,
+      "HOLD": 244,
+      "DISCHARGE": 0
+    },
+    "6": {
+      "CHARGE": 966,
+      "HOLD": 244,
+      "DISCHARGE": 0
+    },
+    "7": {
+      "CHARGE": 964,
+      "HOLD": 243,
+      "DISCHARGE": 0
+    },
+    "8": {
+      "CHARGE": 0,
+      "HOLD": 468,
+      "DISCHARGE": 739
+    },
+    "9": {
+      "CHARGE": 0,
+      "HOLD": 468,
+      "DISCHARGE": 739
+    },
+    "10": {
+      "CHARGE": 0,
+      "HOLD": 468,
+      "DISCHARGE": 739
+    },
+    "11": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 0
+    },
+    "12": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 0
+    },
+    "13": {
+      "CHARGE": 0,
+      "HOLD": 982,
+      "DISCHARGE": 225
+    },
+    "14": {
+      "CHARGE": 0,
+      "HOLD": 982,
+      "DISCHARGE": 225
+    },
+    "15": {
+      "CHARGE": 0,
+      "HOLD": 982,
+      "DISCHARGE": 225
+    },
+    "16": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 0
+    },
+    "17": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 0
+    },
+    "18": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 1
+    },
+    "19": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 2
+    },
+    "20": {
+      "CHARGE": 0,
+      "HOLD": 1207,
+      "DISCHARGE": 3
+    },
+    "21": {
+      "CHARGE": 0,
+      "HOLD": 1208,
+      "DISCHARGE": 2
+    },
+    "22": {
+      "CHARGE": 1,
+      "HOLD": 1209,
+      "DISCHARGE": 0
+    },
+    "23": {
+      "CHARGE": 1,
+      "HOLD": 1209,
+      "DISCHARGE": 0
+    }
+  }
+}

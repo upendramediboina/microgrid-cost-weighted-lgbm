@@ -1,0 +1,529 @@
+{
+  "stage1_7_unchanged_verified": true,
+  "test_set_evaluated": false,
+  "tou_lgbm_collapse_diagnosis": {
+    "tuned_lgbm_cw_with_soc": {
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8667217522578898,
+        "importance_type": "split",
+        "learning_rate": 0.17819281692613415,
+        "max_depth": 10,
+        "min_child_samples": 38,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 150,
+        "n_jobs": 1,
+        "num_leaves": 63,
+        "objective": null,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 0.928651515597373,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbose": -1
+      },
+      "train_macro_f1": 1.0,
+      "val_macro_f1": 0.82369,
+      "val_per_class_f1": {
+        "CHARGE": 0.99943,
+        "HOLD": 0.93607,
+        "DISCHARGE": 0.53558
+      },
+      "val_confusion_matrix": [
+        [
+          874,
+          1,
+          0
+        ],
+        [
+          0,
+          6457,
+          519
+        ],
+        [
+          0,
+          362,
+          508
+        ]
+      ],
+      "error_count": 882,
+      "errors_by_hour": {
+        "4": 1,
+        "8": 30,
+        "9": 248,
+        "10": 264,
+        "11": 75,
+        "12": 75,
+        "16": 30,
+        "17": 18,
+        "18": 15,
+        "19": 22,
+        "20": 49,
+        "21": 55
+      },
+      "errors_by_month": {
+        "1": 25,
+        "2": 28,
+        "3": 43,
+        "4": 45,
+        "5": 40,
+        "6": 52,
+        "7": 193,
+        "8": 165,
+        "9": 161,
+        "10": 50,
+        "11": 43,
+        "12": 37
+      },
+      "fit_surcharge_price_shift_check": {
+        "train_price_max": 21.64,
+        "val_price_min_on_errors": 14.79,
+        "val_price_max_on_errors": 21.7,
+        "pct_errors_where_val_price_gt_train_max": 58.84
+      },
+      "top_6_gain_features": {
+        "rem_day_max_minus_now": 29061.6,
+        "price_rel_in_day": 2641.5,
+        "day_price_rank_pct": 2238.4,
+        "hour_cos": 2115.1,
+        "price_lag_1h": 532.1,
+        "price_minus_day_mean": 487.5
+      }
+    },
+    "tuned_lgbm_cw_no_soc": {
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8667217522578898,
+        "importance_type": "split",
+        "learning_rate": 0.17819281692613415,
+        "max_depth": 10,
+        "min_child_samples": 38,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 150,
+        "n_jobs": 1,
+        "num_leaves": 63,
+        "objective": null,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 0.928651515597373,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbose": -1
+      },
+      "train_macro_f1": 1.0,
+      "val_macro_f1": 0.70981,
+      "val_per_class_f1": {
+        "CHARGE": 0.99943,
+        "HOLD": 0.89094,
+        "DISCHARGE": 0.23906
+      },
+      "val_confusion_matrix": [
+        [
+          874,
+          1,
+          0
+        ],
+        [
+          0,
+          6115,
+          861
+        ],
+        [
+          0,
+          635,
+          235
+        ]
+      ],
+      "error_count": 1497,
+      "errors_by_hour": {
+        "4": 1,
+        "8": 271,
+        "9": 290,
+        "10": 290,
+        "11": 74,
+        "12": 78,
+        "13": 62,
+        "16": 75,
+        "17": 75,
+        "18": 74,
+        "19": 73,
+        "20": 71,
+        "21": 63
+      },
+      "errors_by_month": {
+        "1": 66,
+        "2": 71,
+        "3": 90,
+        "4": 91,
+        "5": 69,
+        "6": 95,
+        "7": 267,
+        "8": 272,
+        "9": 243,
+        "10": 83,
+        "11": 75,
+        "12": 75
+      },
+      "fit_surcharge_price_shift_check": {
+        "train_price_max": 21.64,
+        "val_price_min_on_errors": 14.79,
+        "val_price_max_on_errors": 21.7,
+        "pct_errors_where_val_price_gt_train_max": 52.24
+      },
+      "top_6_gain_features": {
+        "rem_day_max_minus_now": 26402.6,
+        "price_minus_day_mean": 7739.4,
+        "solar_lag_168h": 1746.0,
+        "hour_cos": 519.9,
+        "price_lag_1h": 500.5,
+        "is_day_max_hour": 333.2
+      }
+    },
+    "tuned_lgbm_plain_no_soc": {
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8835558684167139,
+        "importance_type": "split",
+        "learning_rate": 0.03050945891610522,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 150,
+        "n_jobs": 1,
+        "num_leaves": 29,
+        "objective": null,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 0.7873687420594125,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbose": -1
+      },
+      "train_macro_f1": 1.0,
+      "val_macro_f1": 0.76847,
+      "val_per_class_f1": {
+        "CHARGE": 0.99943,
+        "HOLD": 0.94483,
+        "DISCHARGE": 0.36116
+      },
+      "val_confusion_matrix": [
+        [
+          874,
+          1,
+          0
+        ],
+        [
+          0,
+          6825,
+          151
+        ],
+        [
+          0,
+          645,
+          225
+        ]
+      ],
+      "error_count": 797,
+      "errors_by_hour": {
+        "4": 1,
+        "8": 215,
+        "9": 215,
+        "10": 215,
+        "11": 75,
+        "12": 75,
+        "16": 1
+      },
+      "errors_by_month": {
+        "1": 69,
+        "2": 69,
+        "3": 78,
+        "4": 72,
+        "5": 66,
+        "6": 78,
+        "7": 50,
+        "8": 53,
+        "9": 48,
+        "10": 75,
+        "11": 67,
+        "12": 72
+      },
+      "fit_surcharge_price_shift_check": {
+        "train_price_max": 21.64,
+        "val_price_min_on_errors": 14.79,
+        "val_price_max_on_errors": 21.7,
+        "pct_errors_where_val_price_gt_train_max": 18.95
+      },
+      "top_6_gain_features": {
+        "hour_sin": 88238.4,
+        "hrs_to_rem_day_min": 41866.6,
+        "price_yen_kwh": 36889.2,
+        "hour": 36508.1,
+        "is_low_price_day": 16406.2,
+        "hour_cos": 6355.1
+      }
+    },
+    "tuned_lgbm_plain_with_soc": {
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8835558684167139,
+        "importance_type": "split",
+        "learning_rate": 0.03050945891610522,
+        "max_depth": 7,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 150,
+        "n_jobs": 1,
+        "num_leaves": 29,
+        "objective": null,
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 0.7873687420594125,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "verbose": -1
+      },
+      "train_macro_f1": 1.0,
+      "val_macro_f1": 0.99979,
+      "val_per_class_f1": {
+        "CHARGE": 0.99943,
+        "HOLD": 0.99993,
+        "DISCHARGE": 1.0
+      },
+      "val_confusion_matrix": [
+        [
+          874,
+          1,
+          0
+        ],
+        [
+          0,
+          6976,
+          0
+        ],
+        [
+          0,
+          0,
+          870
+        ]
+      ],
+      "error_count": 1,
+      "errors_by_hour": {
+        "4": 1
+      },
+      "errors_by_month": {
+        "11": 1
+      },
+      "fit_surcharge_price_shift_check": {
+        "train_price_max": 21.64,
+        "val_price_min_on_errors": 14.79,
+        "val_price_max_on_errors": 14.79,
+        "pct_errors_where_val_price_gt_train_max": 0.0
+      },
+      "top_6_gain_features": {
+        "hour_sin": 72069.1,
+        "soc_start_pct": 71114.5,
+        "hrs_to_rem_day_min": 36807.3,
+        "price_yen_kwh": 22418.7,
+        "hour": 12800.9,
+        "is_low_price_day": 11975.1
+      }
+    },
+    "train_price_distribution_vs_val": {
+      "train_daytime_prices": [
+        18.71,
+        19.54,
+        19.63,
+        20.94,
+        21.64
+      ],
+      "val_daytime_prices": [
+        20.3,
+        21.7,
+        22.4
+      ],
+      "train_nighttime_prices": [
+        13.2,
+        14.03,
+        14.12
+      ],
+      "val_nighttime_prices": [
+        14.79
+      ],
+      "note": "In May 2016 (start of val!), FIT surcharge jumped from 1.58 to 2.25 yen/kWh \u2014 EVERY daytime & nighttime price in val exceeds train prices! Models splitting on raw price_yen_kwh or price_roll_mean_168h break under this level shift!"
+    },
+    "cw_discharge_weight_sum_train": 29.5,
+    "cw_hold_weight_sum_train": 9380.54,
+    "cw_charge_weight_sum_train": 2043.96
+  },
+  "tou_rule_10_tie_aware_errors": {
+    "total_wrong_tau_1_0": 16,
+    "total_val_rows": 8721,
+    "tie_aware_acc_1_0_opt_soc": 0.99817,
+    "is_bug": false,
+    "explanation": "NOT a bug! The Fair TOU Rule discharges during summer daytime (08:00\u201312:59) and charges during early night (22:00\u201300:59) whenever SOC allows. When evaluated against the LP's opt_soc_start_pct (which is 95% at 08:00\u201312:59 in summer and 30% at 22:00\u201300:59), those rule actions genuinely incur a one-step counterfactual cost: (1) in summer mornings (08:00\u201312:59), discharging early loses the \u00a50.70/kWh summer-peak bonus (13:00\u201315:59); (2) at 22:00\u201323:00/00:00, charging early is identical inside a flat night EXCEPT at a weekend/holiday boundary or when forced full 90 kW vs LP's partial hour. Wait \u2014 let's check the exact breakdown printed below!",
+    "breakdown": [
+      {
+        "is_summer": 0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "count": 12,
+        "min_hr": 22,
+        "max_hr": 23,
+        "mean_regret": 215.39
+      },
+      {
+        "is_summer": 1,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "count": 4,
+        "min_hr": 22,
+        "max_hr": 23,
+        "mean_regret": 215.39
+      }
+    ],
+    "sample_10_hours": [
+      {
+        "timestamp": "2016-07-16 22:00:00",
+        "hour": 22,
+        "month": 7,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-07-16 23:00:00",
+        "hour": 23,
+        "month": 7,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-09-17 22:00:00",
+        "hour": 22,
+        "month": 9,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-09-17 23:00:00",
+        "hour": 23,
+        "month": 9,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-10-08 22:00:00",
+        "hour": 22,
+        "month": 10,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-10-08 23:00:00",
+        "hour": 23,
+        "month": 10,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-12-29 22:00:00",
+        "hour": 22,
+        "month": 12,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2016-12-29 23:00:00",
+        "hour": 23,
+        "month": 12,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2017-01-07 22:00:00",
+        "hour": 22,
+        "month": 1,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      },
+      {
+        "timestamp": "2017-01-07 23:00:00",
+        "hour": 23,
+        "month": 1,
+        "is_low_price_day": 0,
+        "opt_soc_start_pct": 30.0,
+        "lp_action": "HOLD",
+        "rule_action": "CHARGE",
+        "regret_charge_yen": 215.39,
+        "regret_hold_yen": 0.0,
+        "regret_discharge_yen": null
+      }
+    ]
+  },
+  "spot_price_simulation_audit": {
+    "max_diff_price_vs_jepx_tokyo": 0.0,
+    "mean_abs_diff_spot_vs_tou": 7.24,
+    "val_nobatt_cost_spot_yen": 57276188.22,
+    "val_nobatt_cost_tou_yen": 103537256.11,
+    "all_spot_rows_near_jepx_nobatt": true,
+    "all_spot_rows_far_from_tou_nobatt": true,
+    "max_accounting_residual_vs_spot_nobatt_yen": 0.01,
+    "passed": true
+  }
+}

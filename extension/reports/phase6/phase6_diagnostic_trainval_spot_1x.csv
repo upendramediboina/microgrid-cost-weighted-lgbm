@@ -1,0 +1,13 @@
+label,scenario,experiment,description,n_features,weight_mode,discharge_weight_sum,val_cl_macro_f1,val_cl_f1_charge,val_cl_f1_hold,val_cl_f1_discharge,val_opt_ta_1.0,val_cl_ta_1.0,val_raw_sav_yen,val_raw_capture_pct,val_term_soc_pct,val_adj_sav_yen,val_adj_capture_pct
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,A1_full__cw_full,Baseline (frozen CW-LGBM),58,cw_full,769.9,0.8649,0.79274,0.93083,0.87111,0.95092,0.91824,496705.92,90.49,30.0,496705.92,90.49
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,A2_no_raw_price__cw_full,Drop raw price levels,48,cw_full,769.9,0.86935,0.80327,0.93369,0.87109,0.95024,0.92191,495273.35,90.23,30.0,495273.35,90.23
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,A3_no_any_price__cw_full,Drop ALL price features,35,cw_full,769.9,0.57238,0.4505,0.80167,0.46498,0.82938,0.73719,318795.9,58.08,36.8792,318996.99,58.11
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,A4_ratio_price__cw_full,Replace levels w/ ratios,52,cw_full,769.9,0.87235,0.81202,0.93446,0.87058,0.95127,0.92306,497094.06,90.56,30.0,497094.06,90.56
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,B1_full__plain,Unweighted (same params),58,plain,1368.0,0.86565,0.78816,0.93091,0.87787,0.94783,0.91721,495491.84,90.26,30.0,495491.84,90.26
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,B2_full__cw_floor_0.25,Floor weight >= 0.25,58,cw_floor_0.25,864.2,0.86417,0.78662,0.93019,0.87571,0.94806,0.91698,495037.74,90.18,30.0,495037.74,90.18
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,B3_full__cw_floor_0.50,Floor weight >= 0.50,58,cw_floor_0.50,976.9,0.86723,0.79691,0.93205,0.87273,0.94955,0.91928,493909.7,89.98,30.0,493909.7,89.98
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,B4_full__cw_within_class,Normalize regret per class,58,cw_within_class,1368.0,0.8665,0.79508,0.93139,0.87304,0.94989,0.91882,497253.73,90.59,30.0,497253.73,90.59
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,C1_no_raw__plain,No raw price + unweighted,48,plain,1368.0,0.86591,0.79304,0.93142,0.87328,0.94794,0.9171,492379.92,89.7,30.0,492379.92,89.7
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,C2_no_raw__cw_floor_0.50,No raw price + floor 0.50,48,cw_floor_0.50,976.9,0.86423,0.78872,0.93053,0.87343,0.94783,0.91652,493926.84,89.98,30.0,493926.84,89.98
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,C3_no_raw__cw_within_class,No raw price + class-norm,48,cw_within_class,1368.0,0.86853,0.79954,0.93256,0.87349,0.95115,0.91973,497770.76,90.68,30.0,497770.76,90.68
+DIAGNOSTIC_ONLY_TRAIN_VAL,spot_1x,C4_ratio__cw_within_class,Ratio price + class-norm,52,cw_within_class,1368.0,0.86341,0.78893,0.92976,0.87153,0.94748,0.91629,493936.64,89.98,30.0,493936.64,89.98

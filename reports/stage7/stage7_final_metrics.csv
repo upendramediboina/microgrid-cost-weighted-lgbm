@@ -1,0 +1,5 @@
+model,mode_a_macro_f1,mode_a_accuracy,mode_b_macro_f1,mode_b_accuracy,mode_b_f1_charge,mode_b_f1_hold,mode_b_f1_discharge,mode_b_purchase_cost_yen,mode_b_wear_cost_yen,mode_b_net_savings_yen,mode_b_oracle_capture_pct
+Majority Class,0.29618,0.79942,0.29618,0.79942,0.0,0.88853,0.0,109602412.1,0.0,0.0,0.0
+Simple Rule (Naive TOU),0.76307,0.76515,0.62379,0.79814,0.0,0.87369,0.99767,109349500.01,61080.18,191831.91,98.39
+LightGBM (plain),1.0,1.0,0.99891,0.99942,0.99884,0.99964,0.99825,109348225.1,60895.32,193291.68,99.14
+LightGBM (cost-weighted),0.99978,0.99988,0.99913,0.99953,0.99942,0.99971,0.99825,109347813.08,60949.23,193649.8,99.32

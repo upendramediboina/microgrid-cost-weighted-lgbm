@@ -1,0 +1,6 @@
+main_model,comparison_model,diff_net_savings_yen,diff_sav_ci95_yen,sav_ci_excludes_zero,diff_oracle_capture_pp,diff_capture_ci95_pp,diff_macro_f1,diff_f1_ci95,f1_ci_excludes_zero
+lgbm_cw__with_soc,xgb__with_soc,2457.6,"[-2568.71, 7821.78]",False,0.58,"[-0.67, 1.94]",-0.00095,"[-0.00538, 0.00347]",False
+lgbm_cw__with_soc,lgbm_plain__with_soc,1502.02,"[-4408.71, 7201.95]",False,0.36,"[-1.04, 1.76]",-0.00117,"[-0.0062, 0.00371]",False
+lgbm_cw__with_soc,rule__with_soc,97711.79,"[60937.58, 149284.42]",True,23.22,"[17.58, 28.59]",0.28482,"[0.26453, 0.30478]",True
+lgbm_cw__with_soc,soft_vote__with_soc,4885.15,"[695.11, 9373.76]",True,1.16,"[0.17, 2.29]",0.00138,"[-0.0025, 0.00527]",False
+lgbm_cw__with_soc,lookup__no_soc,210698.84,"[149634.3, 299922.65]",True,50.07,"[41.04, 59.19]",0.33146,"[0.3082, 0.3574]",True

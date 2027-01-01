@@ -1,0 +1,20 @@
+scenario,model,soc_mode,wf_cv_macro_f1,val_macro_f1,val_accuracy,f1_charge,f1_hold,f1_discharge,tie_aware_acc_0.1,tie_aware_acc_1.0,tie_aware_acc_10.0,mean_one_step_regret_yen,cl_purchase_cost_yen,cl_wear_cost_yen,cl_net_savings_yen,cl_oracle_capture_pct,notes,selected_variant
+tou_1x,Fair Domain Rule,with_soc,,0.6242,0.79899,0.0,0.87433,0.99828,0.89749,0.89749,0.89749,23.27,103279037.74,61834.04,196384.34,98.33,Fair non-leaking tou rule,fixed_baseline
+tou_1x,"Lookup (month, hour, hol)",no_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,576 cells from X_train,fixed_baseline
+tou_1x,Decision Tree,with_soc,0.95617,0.85252,0.93292,0.7989,0.95975,0.7989,0.95757,0.95757,0.95757,9.37,103326729.55,49826.48,160700.09,80.47,Optuna 15 trials,tuned
+tou_1x,Decision Tree,no_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,Optuna 15 trials,tuned
+tou_1x,k-NN (scaled),with_soc,0.91123,0.98851,0.99392,0.98325,0.99621,0.98606,0.9969,0.9969,0.9969,0.39,103283311.71,60179.02,193765.38,97.02,Optuna 15 trials,tuned
+tou_1x,k-NN (scaled),no_soc,,0.98701,0.99312,0.98966,0.99571,0.97567,0.99679,0.99679,0.99679,0.23,103282732.54,60264.1,194259.47,97.27,Optuna 15 trials,tuned
+tou_1x,Random Forest,with_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,default beat/tied tuned on val macro F1,default
+tou_1x,Random Forest,no_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,default beat/tied tuned on val macro F1,default
+tou_1x,XGBoost,with_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,default beat/tied tuned on val macro F1,default
+tou_1x,XGBoost,no_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,default beat/tied tuned on val macro F1,default
+tou_1x,CatBoost,with_soc,,0.99893,0.99943,0.99943,0.99964,0.99771,0.99943,0.99943,0.99943,0.01,103276787.11,61874.31,198594.69,99.44,default beat/tied tuned on val macro F1,default
+tou_1x,CatBoost,no_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,default beat/tied tuned on val macro F1,default
+tou_1x,LightGBM (plain),with_soc,0.93068,0.99936,0.99966,0.99828,0.99979,1.0,0.99966,0.99966,0.99966,0.05,103277163.08,61531.86,198561.17,99.42,Optuna 15 trials,tuned
+tou_1x,LightGBM (plain),no_soc,,0.76847,0.90861,0.99943,0.94483,0.36116,0.98257,0.98257,0.98257,1.1,103459233.79,16024.94,61997.38,31.04,Optuna 15 trials,tuned
+tou_1x,LightGBM (cost-weighted),with_soc,,0.75075,0.85839,0.99943,0.91062,0.34222,0.92134,0.92134,0.92134,2.67,103434613.43,22959.47,79683.21,39.9,default beat/tied tuned on val macro F1,default
+tou_1x,LightGBM (cost-weighted),no_soc,,0.7187,0.83477,0.99943,0.89515,0.26154,0.90529,0.90529,0.90529,2.72,103452476.87,18146.73,66632.51,33.36,default beat/tied tuned on val macro F1,default
+tou_1x,"LSTM (24h seq, scaled)",with_soc,0.98687,0.99914,0.99954,0.99943,0.99971,0.99828,0.99966,0.99966,0.99966,0.01,103276810.98,61626.72,198818.41,99.55,Optuna 15 trials,tuned
+tou_1x,"LSTM (24h seq, scaled)",no_soc,,0.99978,0.99989,1.0,0.99993,0.99942,0.99989,0.99989,0.99989,0.0,103277291.17,61509.4,198455.54,99.37,Optuna 15 trials,tuned
+tou_1x,Soft-Vote Ensemble (4 trees),with_soc,,0.99979,0.99989,0.99943,0.99993,1.0,0.99989,0.99989,0.99989,0.01,103277163.08,61531.86,198561.17,99.42,Equal avg prob of selected LGBM_plain+XGB+Cat+RF,ensemble_of_selected
